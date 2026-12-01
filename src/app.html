@@ -1,0 +1,2421 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barber · Καλαμάτα</title>
+<meta name="theme-color" content="#1c1915">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cpattern id='p' width='14' height='14' patternUnits='userSpaceOnUse' patternTransform='rotate(-38)'%3E%3Crect width='14' height='14' fill='%23fff'/%3E%3Crect width='4.5' height='14' fill='%23c0392b'/%3E%3Crect x='7' width='4.5' height='14' fill='%232a5d8a'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%231c1915'/%3E%3Crect x='23' y='14' width='18' height='36' rx='4' fill='url(%23p)'/%3E%3Crect x='20' y='8' width='24' height='8' rx='3.5' fill='%23d8a650'/%3E%3Crect x='20' y='48' width='24' height='8' rx='3.5' fill='%23d8a650'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f1ea; --surface:#fffdf9; --surface2:#efe9df; --ink:#1c1915; --muted:#6e665a; --line:#e0d8ca;
+  --accent:#9c6a22; --accent-soft:#f1e3cb; --pos:#2c7a4b; --pos-soft:#dcefe2; --neg:#b0402d; --neg-soft:#f7dfd9;
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#eda100; --c5:#e87ba4; --c6:#008300; --c7:#6250d6; --c8:#8a8172;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13110e; --surface:#1c1915; --surface2:#26221c; --ink:#f0e9de; --muted:#a59b8b; --line:#332e26;
+    --accent:#d8a650; --accent-soft:#3a2e1b; --pos:#62c08a; --pos-soft:#1c3326; --neg:#e57a66; --neg-soft:#3d221d;
+    --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#008300; --c7:#9085e9; --c8:#8f8778;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13110e; --surface:#1c1915; --surface2:#26221c; --ink:#f0e9de; --muted:#a59b8b; --line:#332e26;
+  --accent:#d8a650; --accent-soft:#3a2e1b; --pos:#62c08a; --pos-soft:#1c3326; --neg:#e57a66; --neg-soft:#3d221d;
+  --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#008300; --c7:#9085e9; --c8:#8f8778;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Commissioner,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 6px}
+.logo{display:flex;align-items:center;gap:10px}
+.pole{width:10px;height:28px;border-radius:5px;background:repeating-linear-gradient(-45deg,#c0392b 0 5px,#fff 5px 10px,#2a5d8a 10px 15px,#fff 15px 20px);border:1px solid var(--line)}
+.logo h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:-2px}
+.hbtns{display:flex;gap:6px}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;color:var(--muted)}
+.ghost:hover{color:var(--ink);border-color:var(--muted)}
+.strip{display:flex;gap:22px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.st{white-space:nowrap}
+.st>span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.st b{font-size:17px;font-weight:700}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;white-space:nowrap;color:var(--muted);font-weight:500;font-size:14px}
+nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{padding:18px 0 60px}
+h2{font-size:22px;margin:4px 0 4px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 10px;font-weight:700}
+.lead{color:var(--muted);margin:0 0 16px;max-width:760px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.kgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card.flat{background:var(--surface2)}
+.sec{margin-top:14px}
+.kpi>span{display:block;font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:22px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.pos{color:var(--pos)} .neg{color:var(--neg)} .mut{color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row.tot{font-weight:700;border-top:1px solid var(--ink);border-bottom:0;margin-top:4px;padding-top:8px}
+.row.sub{font-weight:600}
+.row .l{color:var(--muted)}
+.row.tot .l,.row.sub .l{color:var(--ink)}
+.small{font-size:12.5px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:10px}
+.warn{background:var(--neg-soft);color:var(--ink)}
+
+/* fields */
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+label.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+label.f>span{font-size:12px;color:var(--muted)}
+label.f>em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.inp{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.inp:focus-within{border-color:var(--accent)}
+.inp input,.inp select{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;padding:7px 9px;outline:none;-moz-appearance:textfield}
+.inp input::-webkit-inner-spin-button{opacity:.4}
+.inp i{font-style:normal;color:var(--muted);font-size:13px;padding-right:9px;white-space:nowrap}
+input.txt{width:100%;border:1px solid transparent;background:none;color:inherit;font:inherit;padding:4px 6px;border-radius:6px;margin-left:-6px}
+input.txt:hover{border-color:var(--line)} input.txt:focus{border-color:var(--accent);outline:none;background:var(--surface2)}
+input.name{font-size:17px;font-weight:700}
+select.sel{width:100%;border:1px solid var(--line);background:var(--surface2);color:inherit;font:inherit;padding:7px 9px;border-radius:8px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn.sec2{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.x{background:none;border:0;color:var(--muted);font-size:18px;line-height:1;padding:4px 6px;border-radius:6px}
+.x:hover{color:var(--neg);background:var(--neg-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* barbers */
+.bc{position:relative}
+.bc .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bc .hd input{flex:1}
+.mode{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.slider{margin:6px 0 10px}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline}
+.slider .top b{font-size:20px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.res div{background:var(--surface2);border-radius:9px;padding:8px 10px}
+.res span{display:block;font-size:11.5px;color:var(--muted)}
+.res b{font-size:16px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+.tbl td{padding:4px 6px;border-bottom:1px dashed var(--line);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right}
+.tbl .inp{min-width:90px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cap-item{display:grid;grid-template-columns:24px 1fr 120px 28px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.capx{grid-template-columns:24px 1fr auto 28px;padding:6px 0}
+.capx .cxt{white-space:nowrap;font-size:15px}
+.capx .qu{grid-column:2/4;display:flex;align-items:center;gap:6px}
+.qu .q{width:92px}
+.qu .u{width:140px}
+.capx .nt{grid-column:2/4}
+.cap-item .nt{grid-column:2/4;font-size:12px;color:var(--muted);margin-top:-4px}
+.cap-item.off{opacity:.5}
+.cathd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.cathd b{font-size:15px}
+
+/* bars */
+.bars .b{margin:7px 0}
+.bars .bl{display:flex;justify-content:space-between;font-size:13px}
+.bars .bt{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:3px}
+.bars .bf{height:100%;border-radius:99px}
+.stack{display:flex;height:22px;border-radius:7px;overflow:hidden;margin:6px 0 10px;background:var(--surface2)}
+.stack div{height:100%}
+.legend{display:flex;flex-direction:column;gap:3px}
+.legend .row span:first-child{display:flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+
+/* heat */
+.heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.heat th{font-size:11.5px;color:var(--muted);font-weight:600;padding:4px}
+.heat td{text-align:center;padding:8px 4px;border-radius:7px;font-weight:600;white-space:nowrap}
+.heat td.cur{outline:2px solid var(--ink);outline-offset:-2px}
+
+.models{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.model{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2)}
+.model.best{border-color:var(--pos);box-shadow:inset 0 0 0 1px var(--pos)}
+.model b{font-size:20px;display:block}
+svg text{fill:var(--muted);font-size:12px;font-family:inherit}
+.scn{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media (max-width:600px){
+  .hbtns{gap:4px}
+  .hbtns .ghost{padding:6px 8px}
+  #logoutBtn .lbl{display:none}
+  #logoutBtn .ico2{display:inline}
+  .logo small{font-size:10.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pole{flex:none}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;overflow:visible}
+  .st b{font-size:15px}
+  .st>span{font-size:9.5px}
+  #lockBtn .lbl{display:none}
+  #lockBtn svg{margin-right:0}
+  h2{font-size:19px}
+  .kpi b{font-size:19px}
+  .card{padding:13px}
+  .capx{grid-template-columns:22px 1fr auto 26px}
+  .qu .q{width:84px}
+  .qu .u{width:124px}
+}
+.ghost.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ghost svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.lockbar svg{width:15px;height:15px;vertical-align:-2px;margin-right:6px;flex:none}
+.tbl input.txt{min-width:130px}
+body.locked [data-act^="add"],body.locked [data-act^="del"],body.locked [data-act="reset"],body.locked [data-act="import"],body.locked [data-act="importCsvBtn"],body.locked [data-act="loadScn"]{display:none!important}
+body.locked #view input:disabled,body.locked #view select:disabled{opacity:.75;cursor:not-allowed}
+body.locked input.txt:hover{border-color:transparent}
+.lockbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:14px}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .1s;max-width:260px}
+.tip.on{opacity:1}
+.tip b{display:block;margin-bottom:4px;font-size:13px}
+.tip .tr{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.tip .tr span:first-child{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.tip .tr span:last-child{font-weight:600}
+svg.chart{display:block;touch-action:pan-y;overflow:visible}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg i.sq{width:10px;height:10px;border-radius:3px}
+.lg i.dash{background:none!important;border-top:2px dashed currentColor;height:0}
+.donutwrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.donutwrap svg{flex:none}
+.donutwrap .legend{flex:1;min-width:200px}
+.hb{margin:10px 0}
+.hb .nm{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.hb .tr2{display:flex;align-items:center;gap:8px;margin:3px 0}
+.hb .bar{height:10px;border-radius:0 4px 4px 0;min-width:2px}
+.hb .v{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.yrs td,.yrs th{text-align:right}
+.yrs td:first-child,.yrs th:first-child{text-align:left}
+.sub2{font-size:13px;font-weight:600;margin:16px 0 4px}
+.hrow{padding:10px 0;border-bottom:1px dashed var(--line)}
+.hrow:last-child{border-bottom:0}
+.hrow.login{padding:6px 0;opacity:.75}
+.hmeta{display:flex;justify-content:space-between;gap:10px}
+.hch{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.hch li{margin:2px 0}
+.hbtn{margin-top:8px;font-size:13px;padding:6px 10px}
+body.target header.top{background:color-mix(in srgb,var(--accent-soft) 85%,transparent);border-bottom-color:var(--accent)}
+body.target header.top::before{content:"";display:block;height:4px;background:var(--accent)}
+.viewbtn{font-weight:600}
+.viewbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.viewbtn svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.tgtbar{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.tgtbar .t{font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.cmp div{background:var(--surface);border-radius:9px;padding:7px 10px}
+.cmp span{display:block;font-size:11.5px;color:var(--muted)}
+.cmp b{font-size:16px}
+.cmp em{font-style:normal;font-size:12px;margin-left:6px}
+.viewbtn .ico{display:none}
+.ico2{display:none;width:14px;height:14px;vertical-align:-2px}
+#playBtn.on{background:var(--c1);border-color:var(--c1)}
+body.play header.top{background:color-mix(in srgb,var(--c1) 12%,var(--bg));border-bottom-color:var(--c1)}
+body.play header.top::before{content:"";display:block;height:4px;background:var(--c1)}
+.playbar{background:color-mix(in srgb,var(--c1) 10%,var(--surface));border-color:var(--c1)}
+.playbar .t{color:var(--c1)}
+.playbar .btn:not(.sec2){background:var(--c1)}
+@media (max-width:600px){.viewbtn .lbl{display:none}.viewbtn svg{margin-right:0}.viewbtn .ico{display:inline}}
+.mn .big{display:block;font-size:24px;font-weight:700;margin:2px 0 6px}
+.mn.ok .big{color:var(--pos)} .mn.bad .big{color:var(--neg)}
+.mnbar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:6px}
+.mnbar div{height:100%;border-radius:99px;background:var(--muted)}
+.mn.ok .mnbar div{background:var(--pos)} .mn.bad .mnbar div{background:var(--neg)}
+.ot{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.ot summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--muted)}
+.ot[open] summary{color:var(--ink)}
+#refreshBtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grantbox{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:5px 10px;border-radius:7px;font-size:13px;color:var(--muted);font-weight:500}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.hball{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.hl{flex:none;width:118px;font-size:13px;color:var(--muted)}
+.wf{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.wfr{display:grid;grid-template-columns:150px 1fr 86px;gap:8px;align-items:center;font-size:13px}
+.wfr.t{font-weight:700}
+.wl{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wfr.t .wl{color:var(--ink)}
+.wt{position:relative;height:16px;background:var(--surface2);border-radius:4px}
+.wb{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.wt .z{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.wv{text-align:right;white-space:nowrap}
+@media (max-width:600px){.wfr{grid-template-columns:104px 1fr 72px;font-size:12px}}
+.bizbtn{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.bizbtn .caret{font-size:12px;color:var(--muted);margin-top:2px}
+.logo>div{position:relative}
+.bizmenu{position:absolute;top:30px;left:-4px;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:none;min-width:240px}
+.bizmenu.on{display:block}
+.bizmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:9px;color:var(--ink)}
+.bizmenu button:hover,.bizmenu button.on{background:var(--surface2)}
+.bizmenu small{display:block;color:var(--muted);font-size:12px}
+.pole.sm,.cup.sm{width:10px;height:26px;flex:none}
+.cup{width:22px;height:28px;border-radius:4px 4px 9px 9px;background:linear-gradient(#5a3a22 0 32%,#f3e6d4 32% 100%);border:2px solid var(--ink);position:relative}
+.cup.sm{width:16px;height:22px}
+body.cafe .pole#bizIcon{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 36%,#b0402d 0 3px,transparent 3.5px),radial-gradient(circle at 66% 48%,#b0402d 0 3px,transparent 3.5px),radial-gradient(circle at 44% 70%,#b0402d 0 2.5px,transparent 3px),radial-gradient(#f2c14e 0 58%,#c9853a 60% 100%);border:2px solid var(--ink)}
+.mhead{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.mitem{padding:6px 0;border-bottom:1px dashed var(--line)}
+.mname{display:flex;align-items:center;gap:6px}
+.mname input{flex:1}
+.mvals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+@media (max-width:600px){.lg-only{display:none}}
+@media print{header.top nav,.hbtns,.x,.btn{display:none!important} header.top{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><div class="pole" id="bizIcon"></div><div><h1 id="bizName">Pizza</h1><small id="subtitle">επιχειρηματικό πλάνο</small></div></div>
+      <div class="hbtns">
+        <button class="ghost viewbtn" data-act="play" id="playBtn"></button>
+        <button class="ghost viewbtn" data-act="view" id="viewBtn"></button>
+        <button class="ghost" data-act="lock" id="lockBtn" title="Κλείδωμα αλλαγών"></button>
+        <button class="ghost" data-act="refresh" id="refreshBtn" title="Ανανέωση: φέρνει τα τελευταία νούμερα και τη νέα έκδοση"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="margin:0;width:14px;height:14px;vertical-align:-2px"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg></button>
+        <button class="ghost" data-act="theme" title="Φωτεινό / σκοτεινό θέμα"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="margin:0"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11A5.5 5.5 0 0 0 8 2.5z" fill="currentColor"/></svg></button>
+        <button class="ghost" data-act="logout" title="Έξοδος" id="logoutBtn"><span class="lbl">Έξοδος</span><svg class="ico2" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2.5H3.5v11H6M10 5l3 3-3 3M13 8H6.5"/></svg></button>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+<input type="file" id="importCsv" accept=".csv,text/csv,text/plain" hidden>
+
+<script>
+'use strict';
+/* =========================================================
+   DEFAULTS — πιτσαρία, αρχικές εκτιμήσεις Δεκέμβριος 2026 (αλλάξτε τα με τα δικά σας)
+   Το μοντέλο είναι «εστίαση»: παραγγελίες/ημέρα × μέση παραγγελία (από το μενού)
+   − προσωπικό − πρώτες ύλες − προμήθειες πλατφορμών & καρτών − πάγια.
+   (Εσωτερικά kind: 'coffee' = μοντέλο εστίασης, ίδιο με τον κώδικα του Coffeeshop στο Barber.)
+   ========================================================= */
+const DEFAULTS = {
+  v: 1, kind: 'coffee',
+  settings: {
+    daysPerMonth: 28, vatCafe: 13, employerRate: 21.79, salaryMonths: 14, cardShare: 70, cardFee: 1.0,
+    deliveryShare: 35, deliveryFee: 25,
+    corpTax: 22, dividendTax: 5, rampMonths: 6, rampStart: 50, reserveMonths: 2, contingencyPct: 10, horizon: 60,
+    priceGrowth: 3, wageGrowth: 4.5, costGrowth: 3, goalNet: 0
+  },
+  sales: { ordersPerDay: 60, itemsPerOrder: 1.6, openHours: 10 },
+  menu: [
+    { name: 'Πίτσα μεσαία', price: 11, mix: 30, costPct: 30 },
+    { name: 'Πίτσα οικογενειακή', price: 15, mix: 25, costPct: 30 },
+    { name: 'Calzone / ειδικές πίτσες', price: 12, mix: 5, costPct: 32 },
+    { name: 'Μακαρονάδες', price: 9, mix: 8, costPct: 28 },
+    { name: 'Σαλάτες', price: 7.5, mix: 7, costPct: 30 },
+    { name: 'Ορεκτικά (πατάτες, σκορδόψωμο)', price: 4.5, mix: 10, costPct: 25 },
+    { name: 'Αναψυκτικά & μπύρες', price: 2.2, mix: 12, costPct: 45 },
+    { name: 'Γλυκά', price: 4, mix: 3, costPct: 40 }
+  ],
+  staff: [
+    { name: 'Πιτσαδόρος', salary: 1300, fte: 100 },
+    { name: 'Βοηθός κουζίνας', salary: 950, fte: 100 },
+    { name: 'Ταμείο / τηλέφωνο', salary: 920, fte: 100 },
+    { name: 'Διανομέας 1', salary: 920, fte: 100 },
+    { name: 'Διανομέας 2 (μερική)', salary: 920, fte: 50 }
+  ],
+  fixed: [
+    { name: 'Ενοίκιο', amount: 1000, note: '' },
+    { name: 'Ρεύμα', amount: 450, note: 'Φούρνος (αν ηλεκτρικός), ψυγεία, απαγωγή, κλιματισμός' },
+    { name: 'Υγραέριο / ξύλα φούρνου', amount: 200, note: '' },
+    { name: 'Νερό', amount: 60, note: '' },
+    { name: 'Internet & τηλέφωνο', amount: 50, note: 'Γραμμές παραγγελιών' },
+    { name: 'Λογιστής & μισθοδοσία', amount: 250, note: '' },
+    { name: 'Ασφάλεια καταστήματος', amount: 50, note: '' },
+    { name: 'POS & λογισμικό παραγγελιών', amount: 50, note: '' },
+    { name: 'Μηχανάκια: καύσιμα, service, ασφάλεια', amount: 350, note: '' },
+    { name: 'Καθαριότητα, αναλώσιμα, απεντόμωση', amount: 80, note: '' },
+    { name: 'Διαφήμιση (φυλλάδια, social)', amount: 200, note: '' },
+    { name: 'Συντήρηση εξοπλισμού', amount: 80, note: '' }
+  ],
+  capex: [
+    { cat: 'Χώρος & νομικά', name: 'Εγγύηση ενοικίου (2 μήνες)', qty: 1, unit: 2000, on: true, note: 'Επιστρέφεται στη λήξη' },
+    { cat: 'Χώρος & νομικά', name: 'Σύσταση εταιρείας & ΓΕΜΗ', qty: 1, unit: 600, on: true, note: '' },
+    { cat: 'Χώρος & νομικά', name: 'Μηχανικός: γνωστοποίηση ΚΥΕ, κατόψεις', qty: 1, unit: 1200, on: true, note: 'notify-business.gov.gr' },
+    { cat: 'Χώρος & νομικά', name: 'Πυρασφάλεια', qty: 1, unit: 600, on: true, note: '' },
+    { cat: 'Χώρος & νομικά', name: 'Ταμειακή / POS & σύνδεση myDATA', qty: 1, unit: 500, on: true, note: '' },
+    { cat: 'Ανακαίνιση', name: 'Ηλεκτρολογικά & φωτισμός', qty: 1, unit: 3000, on: true, note: '' },
+    { cat: 'Ανακαίνιση', name: 'Υδραυλικά & λιποσυλλέκτης', qty: 1, unit: 2000, on: true, note: '' },
+    { cat: 'Ανακαίνιση', name: 'Απαγωγή / καμινάδα', qty: 1, unit: 3500, on: true, note: '' },
+    { cat: 'Ανακαίνιση', name: 'Δάπεδα & πλακάκια κουζίνας', qty: 1, unit: 3000, on: true, note: '' },
+    { cat: 'Ανακαίνιση', name: 'Βαφές, επιγραφή, διακόσμηση', qty: 1, unit: 2500, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Φούρνος πίτσας', qty: 1, unit: 6000, on: true, note: 'Ξυλόφουρνος, αερίου ή ηλεκτρικός' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Ζυμωτήριο', qty: 1, unit: 1500, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Ψυγείο-πάγκος προετοιμασίας πίτσας', qty: 1, unit: 2000, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Ψυγεία όρθια', qty: 2, unit: 1200, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Ανοξείδωτοι πάγκοι, ράφια, νεροχύτες', qty: 1, unit: 2000, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Φριτέζα & εστίες', qty: 1, unit: 1200, on: true, note: '' },
+    { cat: 'Εξοπλισμός κουζίνας', name: 'Σκεύη, φτυάρια, ταψιά', qty: 1, unit: 800, on: true, note: '' },
+    { cat: 'Διανομή', name: 'Μηχανάκια διανομής', qty: 2, unit: 2500, on: true, note: 'Μεταχειρισμένα ή leasing' },
+    { cat: 'Διανομή', name: 'Θερμοσακίδια & κράνη', qty: 1, unit: 400, on: true, note: '' },
+    { cat: 'Εκκίνηση', name: 'Αρχικό απόθεμα (πρώτες ύλες, κουτιά)', qty: 1, unit: 2000, on: true, note: '' },
+    { cat: 'Εκκίνηση', name: 'Branding, logo, μενού, website', qty: 1, unit: 1200, on: true, note: '' },
+    { cat: 'Εκκίνηση', name: 'Διαφήμιση έναρξης & φυλλάδια', qty: 1, unit: 1500, on: true, note: '' }
+  ],
+  finance: { loan: 0, rate: 6.5, years: 5, grantOn: false, grant: 0, grantMonth: 12, grantNonRepay: true, grantRepayYears: 5, grantGrace: 12 },
+  partners: [
+    { name: 'Θωμάς', capPct: 34, share: 34, role: 'Εταίρος' },
+    { name: 'Κυριάκος', capPct: 33, share: 33, role: 'Εταίρος' },
+    { name: 'Αντώνης', capPct: 33, share: 33, role: 'Εταίρος' }
+  ]
+};
+
+const MODES = {
+  salary: { label: 'Μισθωτός', help: 'Το μαγαζί εισπράττει όλο τον τζίρο και πληρώνει μισθό + εισφορές (+ προαιρετικό ποσοστό).' },
+  commission: { label: 'Ποσοστό', help: 'Ο κουρέας (με μπλοκάκι) παίρνει ποσοστό από κάθε κούρεμα. Χωρίς μισθό, χωρίς εισφορές για το μαγαζί.' },
+  rent: { label: 'Ενοικίαση θέσης', help: 'Ο κουρέας πληρώνει σταθερό νοίκι για την καρέκλα και κρατά τον τζίρο του. Φέρνει δικά του εργαλεία & αναλώσιμα.' },
+  partner: { label: 'Εταίρος', help: 'Δουλεύει χωρίς μισθό. Αμείβεται με ποσοστό επί του τζίρου και/ή με μερίδιο από τα κέρδη (καρτέλα «Εταίροι»).' }
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const LS_KEY = 'pizza.state.v1', LS_SCN = 'pizza.scenarios.v1', LS_TAB = 'pizza.tab', LS_THEME = 'pizza.theme', LS_WHO = 'pizza.who';
+const clone = o => JSON.parse(JSON.stringify(o));
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+/* Έξοδα έναρξης: τεμάχια × τιμή τεμαχίου = ποσό. Παλιές εγγραφές χωρίς τεμάχια μετατρέπονται
+   (π.χ. «Πολυθρόνες ×5» 3.250 € → 5 × 650 €). */
+function normCapex(x) {
+  if (x.unit == null || x.unit === '') {
+    let q = +x.qty || 0;
+    if (!q) {
+      const m = String(x.name || '').match(/\s*[×xX]\s*(\d+)\s*$/) || String(x.name || '').match(/\s+(\d+)\s*τεμ(?:άχια|\.)?\s*$/) || String(x.name || '').match(/\s*\((\d+)\s*(?:μονάδες|τεμ(?:άχια|\.)?)\)\s*$/);
+      if (m) { q = +m[1]; x.name = x.name.replace(m[0], ''); }
+    }
+    x.qty = q || 1;
+    x.unit = Math.round((+x.amount || 0) / x.qty * 100) / 100;
+  }
+  x.qty = +x.qty || 0; x.unit = +x.unit || 0;
+  x.amount = Math.round(x.qty * x.unit * 100) / 100;
+  return x;
+}
+const isCafe = s => !!s && s.kind === 'coffee';
+function hydrate(o) {
+  const d = clone(DEFAULTS);
+  const r = (!o || o.v !== 1) ? d : Object.assign(d, o, {
+    kind: 'coffee',
+    settings: Object.assign(d.settings, o.settings || {}),
+    finance: Object.assign(d.finance, o.finance || {}),
+    sales: Object.assign(d.sales, o.sales || {})
+  });
+  (r.capex || []).forEach(normCapex);
+  return r;
+}
+let S = (() => { try { return hydrate(JSON.parse(ls.get(LS_KEY))); } catch (e) { return hydrate(null); } })();
+let TAB = ls.get(LS_TAB) || 'overview';
+/* Τρία σετ νούμερων: base = «Τωρινά» (κοινά), target = «Στόχος» (κοινός), play = «Παίξε» (μόνο σε αυτή τη συσκευή).
+   Το S είναι πάντα αυτό που βλέπεις. */
+const LS_TGT = 'pizza.target.v1', LS_PLAY = 'pizza.play.v1', LS_VIEW = 'pizza.view';
+const BIZ = 'coffee';
+const loadLS = k => { try { const o = JSON.parse(ls.get(k)); return o ? hydrate(o) : null; } catch (e) { return null; } };
+const ST = { base: S, target: loadLS(LS_TGT), play: loadLS(LS_PLAY) };
+let VIEW = ['base', 'target', 'play'].includes(ls.get(LS_VIEW)) ? ls.get(LS_VIEW) : 'base';
+if (VIEW !== 'base' && !ST[VIEW]) ST[VIEW] = clone(ST.base);
+S = ST[VIEW];
+const cur = v => v === VIEW ? S : ST[v];
+const baseState = () => cur('base');
+const targetState = () => cur('target');
+function setView(v) {
+  ST[VIEW] = S;
+  VIEW = v;
+  if (!ST[v]) { ST[v] = clone(ST.base); if (v !== 'base') ST[v].locked = false; }
+  S = ST[v];
+  ls.set(LS_VIEW, v);
+}
+const save = () => {
+  ST[VIEW] = S;
+  ls.set(LS_KEY, JSON.stringify(cur('base')));
+  const t = cur('target'); if (t) ls.set(LS_TGT, JSON.stringify(t)); else ls.del(LS_TGT);
+  const pl = cur('play'); if (pl) ls.set(LS_PLAY, JSON.stringify(pl));
+  if (VIEW !== 'play') schedulePush();
+};
+function applyShared(o) {
+  const base = hydrate(o.state), tgt = o.target ? hydrate(o.target) : null;
+  ST.base = base; ST.target = tgt;
+  if (VIEW === 'base') S = ST.base;
+  else if (VIEW === 'target') S = ST.target || clone(ST.base);
+  ls.set(LS_KEY, JSON.stringify(base));
+  if (tgt) ls.set(LS_TGT, JSON.stringify(tgt)); else ls.del(LS_TGT);
+  ls.set(LS_SCN, JSON.stringify(o.scenarios || {}));
+  return { state: clone(base), target: tgt ? clone(tgt) : null, scenarios: o.scenarios || {} };
+}
+
+function getPath(o, p) { return p.split('.').reduce((a, k) => a == null ? a : a[k], o); }
+function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; }
+
+/* =========================================================
+   FORMAT
+   ========================================================= */
+const fE = new Intl.NumberFormat('el-GR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const fE2 = new Intl.NumberFormat('el-GR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fN = new Intl.NumberFormat('el-GR', { maximumFractionDigits: 0 });
+const fN1 = new Intl.NumberFormat('el-GR', { maximumFractionDigits: 1 });
+const eur = v => fE.format(Math.round(v) || 0);
+const eur2 = v => fE2.format(v || 0);
+const num = v => fN.format(v || 0);
+const num1 = v => fN1.format(v || 0);
+const sgn = v => v >= 0 ? 'pos' : 'neg';
+const kEur = v => (Math.abs(v) >= 1000 ? (v / 1000).toFixed(Math.abs(v) >= 10000 ? 0 : 1).replace('.', ',') + 'k' : Math.round(v)) + ' €';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* =========================================================
+   MODEL
+   ========================================================= */
+function avgTicket(s) {
+  const tot = s.services.reduce((a, x) => a + (+x.mix || 0), 0);
+  if (!tot) return 0;
+  return s.services.reduce((a, x) => a + (+x.price || 0) * (+x.mix || 0), 0) / tot;
+}
+
+/* opt: k = πολλαπλασιαστής πελατείας (ramp-up), cpd = override κουρέματα/ημέρα, ticket = override μέση απόδειξη, mode = override μοντέλο */
+// ωρομίσθιο από μηνιαίο μισθό: μισθός ÷ 25 × 6 ÷ 40 (= μισθός ÷ 166,67) × προσαύξηση υπερωρίας
+// ώρες υπερωρίας/μήνα: είτε απευθείας ανά μήνα είτε ώρες/ημέρα × ημέρες με υπερωρία
+const otMonthly = (b, st) => b.otUnit === 'day' ? (+b.otHoursDay || 0) * ((+b.otDays > 0) ? +b.otDays : st.daysPerMonth) : (+b.otHours || 0);
+const otAutoRate = (b, st) => (+b.salary || 0) / 25 * 6 / 40 * (1 + (+st.overtimePremium || 0) / 100);
+/* Εστίαση: παραγγελίες/ημέρα × μέση απόδειξη (από το μενού) − προσωπικό − υλικά − πάγια.
+   opt.cpd = override παραγγελίες/ημέρα, opt.ticket = override μέση απόδειξη (με ΦΠΑ), opt.k / opt.y όπως στο κουρείο */
+function menuStats(s) {
+  const tot = s.menu.reduce((a, x) => a + (+x.mix || 0), 0) || 1;
+  const avgItem = s.menu.reduce((a, x) => a + (+x.price || 0) * (+x.mix || 0), 0) / tot;
+  const revW = s.menu.reduce((a, x) => a + (+x.price || 0) * (+x.mix || 0), 0) || 1;
+  const costPct = s.menu.reduce((a, x) => a + (+x.price || 0) * (+x.mix || 0) * (+x.costPct || 0), 0) / revW / 100;
+  return { avgItem, costPct };
+}
+function computeCafe(s, opt = {}) {
+  const st = s.settings, k = opt.k ?? 1, yr = opt.y || 0;
+  const gP = Math.pow(1 + (+st.priceGrowth || 0) / 100, yr), gW = Math.pow(1 + (+st.wageGrowth || 0) / 100, yr), gC = Math.pow(1 + (+st.costGrowth || 0) / 100, yr);
+  const vat = 1 + (+st.vatCafe || 0) / 100, er = 1 + st.employerRate / 100, sm = st.salaryMonths / 12;
+  const ms = menuStats(s), ipo = +s.sales.itemsPerOrder || 1;
+  const opd = opt.cpd ?? (+s.sales.ordersPerDay || 0);
+  const orders = opd * k * st.daysPerMonth;
+  const ticket = opt.ticket ?? ms.avgItem * ipo * gP;
+  const gross = orders * ticket, net = gross / vat;
+  // παραγγελίες μέσω πλατφόρμας (efood, Wolt, Box): προμήθεια επί της αξίας τους· πληρώνονται μέσω της πλατφόρμας, όχι στο POS
+  const dShare = Math.min(100, Math.max(0, +st.deliveryShare || 0)) / 100;
+  const cost = { staff: 0, cogs: net * ms.costPct * gC / gP, platform: gross * dShare * (+st.deliveryFee || 0) / 100,
+    card: gross * (1 - dShare) * st.cardShare / 100 * st.cardFee / 100, fixed: s.fixed.reduce((a, x) => a + (+x.amount || 0), 0) * gC };
+  const staff = s.staff.map(p => { const c = (+p.salary || 0) * gW * sm * er * (+p.fte || 0) / 100; cost.staff += c; return { name: p.name, cost: c, earn: (+p.salary || 0) * gW * sm * (+p.fte || 0) / 100 }; });
+  const revenue = net, costs = Object.values(cost).reduce((a, b) => a + b, 0);
+  const preTax = revenue - costs, tax = Math.max(0, preTax) * st.corpTax / 100, netP = preTax - tax;
+  return { kind: 'coffee', barbers: [], staff, rev: { sales: net }, cost, revenue, costs, preTax, tax, net: netP, dist: netP > 0 ? netP * (1 - st.dividendTax / 100) : netP,
+    clients: orders, items: orders * ipo, grossReceipts: gross, avgTicket: ticket, avgItem: ms.avgItem * gP, cogsPct: ms.costPct, payrollBase: cost.staff, shopCuts: 0 };
+}
+// ετικέτες κόστους (κοινές για κουρείο και καφέ)
+const COST_LABELS = { staff: 'Προσωπικό / κουρείς', partner: 'Εταίροι (% τζίρου)', barista: 'Μπαρίστα', fixed: 'Πάγια', consum: 'Αναλώσιμα', coffee: 'Καφές (υλικά)', retail: 'Προϊόντα (κόστος)', cogs: 'Πρώτες ύλες & συσκευασίες', platform: 'Πλατφόρμες delivery', card: 'Προμήθειες καρτών' };
+const costParts = R => Object.entries(R.cost).filter(([, v]) => v > 0.5).map(([k, v]) => [isCafe(S) && k === 'staff' ? 'Προσωπικό' : (COST_LABELS[k] || k), v]);
+function compute(s, opt = {}) {
+  if (isCafe(s)) return computeCafe(s, opt);
+  const st = s.settings, k = opt.k ?? 1, yr = opt.y || 0;
+  const gP = Math.pow(1 + (+st.priceGrowth || 0) / 100, yr), gW = Math.pow(1 + (+st.wageGrowth || 0) / 100, yr), gC = Math.pow(1 + (+st.costGrowth || 0) / 100, yr);
+  const cpc = st.consumablePerCut * gC;
+  const vS = 1 + st.vatServices / 100, vC = 1 + st.vatCoffee / 100, vP = 1 + st.vatProducts / 100;
+  const er = 1 + st.employerRate / 100, sm = st.salaryMonths / 12;
+  const card = (gross) => gross * st.cardShare / 100 * st.cardFee / 100;
+  const at = avgTicket(s);
+  const rev = { services: 0, chairRent: 0, coffee: 0, retail: 0 };
+  const cost = { staff: 0, consum: 0, card: 0, barista: 0, coffee: 0, retail: 0, fixed: 0 };
+  let clients = 0, shopCuts = 0, shopGross = 0, shopNet = 0, payrollBase = 0;
+
+  const barbers = s.barbers.map(b => {
+    const mode = (opt.mode && b.mode !== 'partner') ? opt.mode : b.mode;
+    const cpd = opt.cpd ?? (+b.cutsPerDay || 0);
+    // υπερωρίες: επιπλέον ώρες/μήνα × κουρέματα/ώρα (ακολουθούν τη σταδιακή πελατεία)
+    const otHours = otMonthly(b, st) * k, otCuts = otHours * (+b.otCutsPerHour || 0);
+    const cuts = cpd * k * st.daysPerMonth + otCuts;
+    const ticket = opt.ticket ?? (((+b.ticket > 0) ? +b.ticket : at) * gP);
+    const gross = cuts * ticket, net = gross / vS;
+    const r = { name: b.name, mode, cuts, ticket, gross, net, shopRev: 0, staff: 0, consum: 0, card: 0, barberEarn: 0, barberNote: '', otHours, otCuts, otPay: 0, otGain: 0 };
+    const otNet = otCuts * ticket / vS, otSide = otCuts * cpc + card(otCuts * ticket);
+    clients += cuts;
+    if (mode === 'rent') {
+      r.shopRev = (+b.rent || 0) * gP;
+      rev.chairRent += r.shopRev;
+      r.barberEarn = net - r.shopRev - cuts * cpc;
+      r.barberNote = 'πριν από δικό του ΕΦΚΑ & φόρο';
+    } else {
+      r.shopRev = net; rev.services += net;
+      r.consum = cuts * cpc;
+      r.card = card(gross);
+      shopCuts += cuts; shopGross += gross; shopNet += net;
+      if (mode === 'salary') {
+        const base = (+b.salary || 0) * gW * sm;
+        const bonus = net * (+b.bonusPct || 0) / 100;
+        r.staff = (base + bonus) * er;
+        payrollBase += base * er;
+        r.barberEarn = base + bonus;
+        if (otHours > 0) {
+          const rate = (+b.otRate > 0 ? +b.otRate * gW : otAutoRate(b, st) * gW);
+          r.otPay = otHours * rate;
+          r.staff += r.otPay * er; r.barberEarn += r.otPay;
+          r.otGain = otNet - r.otPay * er - otSide;
+        }
+        r.barberNote = `${num(+b.salary || 0)} € μικτά × ${num1(st.salaryMonths)} μισθοί (μαζί με δώρα & επίδομα αδείας) ÷ 12 = μέσος όρος μήνα${bonus > 0 ? ' + bonus' : ''}${r.otPay ? ' + υπερωρίες' : ''}. Κόστος για το μαγαζί με εισφορές: ${eur(r.staff)}`;
+      } else if (mode === 'commission') {
+        r.staff = net * (+b.barberPct || 0) / 100;
+        r.otGain = otNet * (1 - (+b.barberPct || 0) / 100) - otSide;
+        r.barberEarn = r.staff;
+        r.barberNote = 'πριν από δικό του ΕΦΚΑ & φόρο';
+      } else {
+        r.otGain = otNet - otSide;
+        r.barberNote = (+b.turnPct > 0) ? `${num1(b.turnPct)}% επί του τζίρου ${b.turnBase === 'own' ? 'των κουρεμάτων του' : 'όλου του μαγαζιού'} (χωρίς ΦΠΑ)` : 'αμείβεται από τα κέρδη';
+      }
+    }
+    r.contrib = r.shopRev - r.staff - r.consum - r.card;
+    cost.staff += r.staff; cost.consum += r.consum; cost.card += r.card;
+    return r;
+  });
+
+  // μπαρίστα & καφές
+  const ba = s.barista;
+  let cups = 0, freeCups = 0, paidCups = 0, coffeeGross = 0;
+  if (ba.enabled) { cost.barista = (+ba.salary || 0) * gW * sm * er * (+ba.fte || 0) / 100; payrollBase += cost.barista; }
+  // free = κερασμένος στους πελάτες, paid = πωλείται, both = πωλείται + κερασμένος στους πελάτες του κουρείου
+  if (ba.coffeeMode === 'free' || ba.coffeeMode === 'both') freeCups = clients * (ba.freeAll ? 100 : (+ba.takeRate || 0)) / 100;
+  if (ba.coffeeMode === 'paid' || ba.coffeeMode === 'both') {
+    paidCups = (+ba.cupsPerDay || 0) * k * st.daysPerMonth;
+    coffeeGross = paidCups * (+ba.price || 0) * gP;
+    rev.coffee = coffeeGross / vC;
+    cost.card += card(coffeeGross);
+  }
+  cups = freeCups + paidCups;
+  cost.coffee = cups * (+ba.costPerCup || 0) * gC;
+
+  // λιανική
+  const rg = (+s.retail.sales || 0) * k * gP;
+  rev.retail = rg / vP;
+  cost.retail = rev.retail * (1 - (+s.retail.margin || 0) / 100);
+  cost.card += card(rg);
+
+  cost.fixed = s.fixed.reduce((a, x) => a + (+x.amount || 0), 0) * gC;
+
+  const revenue = rev.services + rev.chairRent + rev.coffee + rev.retail;
+  // εταίροι με ποσοστό επί του τζίρου (π.χ. Πάνος 15%) — καθαρός τζίρος χωρίς ΦΠΑ
+  cost.partner = 0;
+  barbers.forEach((r, i) => {
+    const b = s.barbers[i];
+    if (r.mode !== 'partner' || !(+b.turnPct > 0)) return;
+    const fee = (b.turnBase === 'own' ? r.net : revenue) * (+b.turnPct) / 100;
+    r.partnerFee = fee; r.barberEarn = fee; r.contrib -= fee; cost.partner += fee;
+  });
+  const costs = Object.values(cost).reduce((a, b) => a + b, 0);
+  const preTax = revenue - costs;
+  const tax = Math.max(0, preTax) * st.corpTax / 100;
+  const net = preTax - tax;
+  const dist = net > 0 ? net * (1 - st.dividendTax / 100) : net;
+  const grossReceipts = shopGross + coffeeGross + rg;
+  return { barbers, rev, cost, revenue, costs, preTax, tax, net, dist, clients, shopCuts, shopGross, shopNet, cups, freeCups, paidCups, payrollBase, grossReceipts, avgTicket: at };
+}
+
+function capexTotals(s, R) {
+  const cats = {};
+  let items = 0;
+  s.capex.forEach(x => { cats[x.cat] = cats[x.cat] || 0; if (x.on) { cats[x.cat] += +x.amount || 0; items += +x.amount || 0; } });
+  const contingency = items * s.settings.contingencyPct / 100;
+  const reserve = s.settings.reserveMonths * (R.cost.fixed + R.payrollBase);
+  const F = s.finance || {}, loan = Math.max(0, +F.loan || 0), grant = (F.grantOn && +F.grant > 0) ? +F.grant : 0;
+  const total = items + contingency + reserve;
+  // net = ό,τι βάζουν οι εταίροι: σύνολο μείον δάνειο μείον επιδότηση
+  return { cats, items, contingency, reserve, spend: items + contingency, total, loan, grant, net: Math.max(0, total - loan - grant) };
+}
+const capTip = C => tipHTML('Κεφάλαιο εταίρων', [['', 'Έξοδα έναρξης + απρόβλεπτα', eur(C.spend)], ['', 'Αποθεματικό κίνησης', eur(C.reserve)], ['', 'Σύνολο που χρειάζεται', eur(C.total)],
+  ...(C.loan ? [['', '− Δάνειο', eur(C.loan)]] : []), ...(C.grant ? [['', '− Επιδότηση', eur(C.grant)]] : []), ['', 'Βάζουν οι εταίροι', eur(C.net)]]);
+
+function rampK(s, m) {
+  const st = s.settings, r = Math.max(0, st.rampMonths | 0), a = st.rampStart / 100;
+  if (r <= 0) return 1;
+  return Math.min(1, a + (1 - a) * (m - 1) / r);
+}
+
+function loanPlan(F) {
+  const L = Math.max(0, +F.loan || 0), N = Math.max(1, Math.round((+F.years || 0) * 12)), r = (+F.rate || 0) / 1200;
+  const pay = L <= 0 ? 0 : r > 0 ? L * r / (1 - Math.pow(1 + r, -N)) : L / N;
+  return { L, N, r, pay };
+}
+/* Μήνας-μήνας: σταδιακή πελατεία, ετήσιες αυξήσεις, τόκοι (εκπίπτουν) και δόσεις δανείου, επιδότηση. */
+function cashflow(s, C) {
+  const st = s.settings, H = Math.max(12, st.horizon | 0), F = s.finance || {}, lp = loanPlan(F);
+  const cum = [], monthly = [], years = [], grants = [];
+  // επιδότηση που μπαίνει από την αρχή (μήνας ≤ 1) μειώνει απευθείας τα λεφτά των εταίρων· αλλιώς μπαίνει τον μήνα είσπραξης
+  const g0 = (F.grantOn && +F.grant > 0 && (+F.grantMonth || 1) <= 1) ? +F.grant : 0;
+  const start = -Math.max(0, C.spend - lp.L - g0);
+  let c = start, bal = lp.L, payback = null, min = c;
+  for (let m = 1; m <= H; m++) {
+    const y = Math.floor((m - 1) / 12);
+    const R = compute(s, { k: rampK(s, m), y });
+    const interest = bal * lp.r;
+    const principal = (m <= lp.N && bal > 0) ? Math.min(bal, lp.pay - interest) : 0;
+    bal -= principal;
+    const preTax = R.preTax - interest;
+    const tax = Math.max(0, preTax) * st.corpTax / 100;
+    const net = preTax - tax;
+    const gOn = !!F.grantOn && +F.grant > 0, gm = +F.grantMonth || 1;
+    const grant = (gOn && gm > 1 && m === gm) ? +F.grant : 0;
+    // επιστρεπτέα επιδότηση: ίσες μηνιαίες δόσεις χωρίς τόκο, μετά την περίοδο χάριτος
+    const gN = Math.max(1, Math.round((+F.grantRepayYears || 0) * 12)), gStart = gm + Math.max(0, +F.grantGrace || 0) + 1;
+    const grantRepay = (gOn && F.grantNonRepay === false && m >= gStart && m < gStart + gN) ? +F.grant / gN : 0;
+    const cash = net - principal + grant - grantRepay;
+    c += cash; cum.push(c); monthly.push(cash); grants.push(grant);
+    if (c < min) min = c;
+    if (payback === null && c >= 0 && start < 0) payback = m;
+    const Y = years[y] = years[y] || { rev: 0, gross: 0, costs: 0, preTax: 0, tax: 0, net: 0, loan: 0, grant: 0, grantRepay: 0, cash: 0, clients: 0 };
+    Y.grantRepay += grantRepay;
+    Y.rev += R.revenue; Y.gross += R.grossReceipts; Y.costs += R.costs + interest; Y.preTax += preTax; Y.tax += tax; Y.net += net;
+    Y.loan += interest + principal; Y.grant += grant; Y.cash += cash; Y.clients += R.clients; Y.end = c;
+  }
+  return { start, cum, monthly, grants, years, payback, min, loan: lp, H };
+}
+
+function breakeven(s) {
+  const p0 = compute(s, { k: 0 }).preTax, p1 = compute(s, { k: 1 }).preTax;
+  if (isCafe(s)) {
+    const avg = +s.sales.ordersPerDay || 0;
+    if (p1 <= p0) return { k: null, cpd: null, avg, unit: 'παραγγ./ημέρα' };
+    const kk = -p0 / (p1 - p0);
+    return { k: kk, cpd: kk * avg, avg, unit: 'παραγγ./ημέρα' };
+  }
+  const work = s.barbers.filter(b => b.mode !== 'rent');
+  const avg = work.length ? work.reduce((a, b) => a + (+b.cutsPerDay || 0), 0) / work.length : 0;
+  if (p1 <= p0 || !work.length) return { k: null, cpd: null, avg, unit: 'κουρ./ημέρα' };
+  const kk = -p0 / (p1 - p0);
+  return { k: kk, cpd: kk * avg, avg, unit: 'κουρ./ημέρα', clientsMonth: kk * avg * work.length * s.settings.daysPerMonth };
+}
+
+/* =========================================================
+   UI HELPERS
+   ========================================================= */
+const val = p => { const v = getPath(S, p); return v == null ? '' : v; };
+function field(p, label, o = {}) {
+  return `<label class="f"><span>${label}</span><div class="inp"><input type="number" inputmode="decimal" data-k="${p}" data-t="n" value="${esc(val(p))}" step="${o.step ?? 'any'}"${o.min != null ? ` min="${o.min}"` : ''}${o.rr ? ' data-rr' : ''}>${o.suf ? `<i>${o.suf}</i>` : ''}</div>${o.help ? `<em>${o.help}</em>` : ''}</label>`;
+}
+function textIn(p, cls = '') { return `<input class="txt ${cls}" data-k="${p}" data-t="s" value="${esc(val(p))}">`; }
+function check(p, label, rr) { return `<label class="chk"><input type="checkbox" data-k="${p}" data-t="b"${val(p) ? ' checked' : ''}${rr ? ' data-rr' : ''}> ${label}</label>`; }
+function select(p, opts, rr = true) {
+  return `<select class="sel" data-k="${p}" data-t="s"${rr ? ' data-rr' : ''}>${opts.map(([v, l]) => `<option value="${v}"${val(p) === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+}
+const $ = id => document.getElementById(id);
+const setHTML = (id, h) => { const e = $(id); if (e) e.innerHTML = h; };
+function row(l, v, cls = '') { return `<div class="row ${cls}"><span class="l">${l}</span><span>${v}</span></div>`; }
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); }
+
+/* =========================================================
+   TABS
+   ========================================================= */
+const TABS_BARBER = {
+  overview: { label: 'Επισκόπηση', render: rOverview, fill: fOverview },
+  minimums: { label: 'Ελάχιστα', render: rMinimums, fill: fMinimums },
+  barbers: { label: 'Κουρείς & τιμές', render: rBarbers, fill: fBarbers },
+  coffee: { label: 'Καφέ & λιανική', render: rCoffee, fill: fCoffee },
+  capex: { label: 'Έξοδα έναρξης', render: rCapex, fill: fCapex },
+  fixed: { label: 'Μηνιαία έξοδα', render: rFixed, fill: fFixed },
+  partners: { label: 'Εταίροι', render: rPartners, fill: fPartners },
+  settings: { label: 'Παραδοχές', render: rSettings, fill: () => {} },
+  history: { label: 'Ιστορικό', render: rHistory, fill: () => {} }
+};
+const TABS_COFFEE = {
+  overview: { label: 'Επισκόπηση', render: rOverview, fill: fOverview },
+  minimums: { label: 'Ελάχιστα', render: rMinimums, fill: R => fMinimumsCafe(R) },
+  menu: { label: 'Μενού & πωλήσεις', render: rMenu, fill: fMenu },
+  staff: { label: 'Προσωπικό', render: rStaff, fill: fStaff },
+  capex: { label: 'Έξοδα έναρξης', render: rCapex, fill: fCapex },
+  fixed: { label: 'Μηνιαία έξοδα', render: rFixed, fill: fFixed },
+  partners: { label: 'Εταίροι', render: rPartners, fill: fPartners },
+  settings: { label: 'Παραδοχές', render: rSettings, fill: () => {} },
+  history: { label: 'Ιστορικό', render: rHistory, fill: () => {} }
+};
+const TABS = TABS_COFFEE;
+
+/* ---------- Charts ---------- */
+const CHARTS = new Map();
+let chartSeq = 0;
+const SER = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)', 'var(--c8)'];
+const cw = id => Math.max(280, (($(id) || {}).clientWidth || 800));
+const tipHTML = (title, rows) => `<b>${title}</b>${rows.map(([c, n, v]) => `<div class="tr"><span>${c ? `<i class="dot" style="background:${c}"></i>` : ''}${n}</span><span>${v}</span></div>`).join('')}`;
+const attr = h => esc(h);
+const legend = items => `<div class="lg">${items.map(([c, n, kind]) => `<span><i class="${kind || ''}" style="background:${c};color:${c}"></i>${n}</span>`).join('')}</div>`;
+
+function scaleY(vals, H, P, zero = true) {
+  let lo = Math.min(...vals, zero ? 0 : Infinity), hi = Math.max(...vals, zero ? 0 : -Infinity);
+  if (hi - lo < 1) hi = lo + 1;
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  if (zero && Math.min(...vals) >= 0) lo = 0;
+  const y = v => P.t + (H - P.t - P.b) * (hi - v) / (hi - lo);
+  return { lo, hi, y };
+}
+function gridY(lo, hi, y, P, W) {
+  const step = niceStep((hi - lo) / 4);
+  let g = '';
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+    g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v) < 1e-9 ? 0 : 1}"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${kEur(v)}</text>`;
+  }
+  if (lo < 0 && hi > 0) g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)" stroke-width="1.2"/>`;
+  return g;
+}
+
+/* o: w, n, series[{name,color,values,dash}], ticks[], xLabel(i), tip(i), area, refs[{y,label,color}], vline{at,label}, marks[{i,v,label}], label */
+function lineChart(o) {
+  const id = 'ch' + (++chartSeq), W = o.w, narrow = W < 600;
+  const H = o.h || (narrow ? 220 : 270), P = { l: 52, r: 14, t: 22, b: 28 }, n = o.n;
+  const all = o.series.flatMap(s => s.values).concat((o.refs || []).map(r => r.y));
+  const { lo, hi, y } = scaleY(all, H, P);
+  const x = i => P.l + (W - P.l - P.r) * (n > 1 ? i / (n - 1) : 0.5);
+  let g = gridY(lo, hi, y, P, W);
+  o.ticks.forEach(i => { g += `<text x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${o.xLabel(i)}</text>`; });
+  if (o.area) {
+    const v = o.series[0].values;
+    const d = v.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p).toFixed(1)}`).join('') + `L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z`;
+    g += `<defs><clipPath id="${id}a"><rect x="0" y="0" width="${W}" height="${y(0)}"/></clipPath><clipPath id="${id}b"><rect x="0" y="${y(0)}" width="${W}" height="${H}"/></clipPath></defs>
+      <path d="${d}" fill="var(--pos)" opacity=".13" clip-path="url(#${id}a)"/><path d="${d}" fill="var(--neg)" opacity=".11" clip-path="url(#${id}b)"/>`;
+  }
+  (o.refs || []).forEach(r => { g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(r.y)}" y2="${y(r.y)}" stroke="${r.color}" stroke-dasharray="5 4" stroke-width="1.5" opacity=".8"/>`; });
+  if (o.vline) {
+    const vx = P.l + (W - P.l - P.r) * o.vline.at / (n - 1);
+    const right = vx > W * 0.6;
+    const ly = (o.marks && o.marks.length) ? P.t + 12 : P.t - 8;
+    g += `<line x1="${vx}" x2="${vx}" y1="${P.t}" y2="${H - P.b}" stroke="var(--ink)" stroke-dasharray="3 4" opacity=".55"/><text x="${vx + (right ? -6 : 6)}" y="${ly}" text-anchor="${right ? 'end' : 'start'}" style="fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4px">${o.vline.label}</text>`;
+  }
+  o.series.forEach(s => {
+    g += `<path d="${s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+  });
+  (o.marks || []).forEach(m => {
+    const mx = x(m.i), right = mx > W * 0.6;
+    g += `<line x1="${mx}" x2="${mx}" y1="${P.t}" y2="${H - P.b}" stroke="var(--pos)" stroke-dasharray="4 4"/><circle cx="${mx}" cy="${y(m.v)}" r="5" fill="var(--pos)" stroke="var(--surface)" stroke-width="2"/><text x="${mx + (right ? -7 : 7)}" y="${P.t - 8}" text-anchor="${right ? 'end' : 'start'}" style="fill:var(--pos);font-weight:600">${m.label}</text>`;
+  });
+  g += `<line class="xh" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  o.series.forEach(s => { g += `<circle class="xm" r="4.5" fill="${s.color}" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`; });
+  g += `<rect x="${P.l}" y="${P.t}" width="${W - P.l - P.r}" height="${H - P.t - P.b}" fill="transparent"/>`;
+  CHARTS.set(id, { kind: 'line', W, n, P, x, y, series: o.series, tip: o.tip });
+  return `<svg class="chart" data-chart="${id}" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${attr(o.label)}">${g}</svg>`;
+}
+
+/* o: w, values, ticks, xLabel(i), tip(i), label */
+function barChart(o) {
+  const W = o.w, H = o.h || (W < 600 ? 170 : 190), P = { l: 52, r: 14, t: 10, b: 28 }, n = o.values.length;
+  const { lo, hi, y } = scaleY(o.values, H, P);
+  const band = (W - P.l - P.r) / n, bw = Math.max(2, band * 0.7);
+  let g = gridY(lo, hi, y, P, W);
+  o.ticks.forEach(i => { g += `<text x="${P.l + band * (i + 0.5)}" y="${H - 8}" text-anchor="middle">${o.xLabel(i)}</text>`; });
+  o.values.forEach((v, i) => {
+    const x0 = P.l + band * i + (band - bw) / 2, y0 = y(Math.max(0, v)), h = Math.max(1, Math.abs(y(v) - y(0)));
+    g += `<rect x="${x0}" y="${y0}" width="${bw}" height="${h}" rx="${Math.min(2, bw / 2)}" fill="${v >= 0 ? 'var(--pos)' : 'var(--neg)'}" opacity=".85"/>`;
+    g += `<rect x="${P.l + band * i}" y="${P.t}" width="${band}" height="${H - P.t - P.b}" fill="transparent" data-tip="${attr(o.tip(i))}"/>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${attr(o.label)}">${g}</svg>`;
+}
+
+/* parts[{name,value,color}], center {big, small} */
+function donut(parts, center, size = 180) {
+  const tot = parts.reduce((a, p) => a + Math.max(0, p.value), 0) || 1;
+  const r = size / 2 - 16, C = 2 * Math.PI * r, cx = size / 2;
+  let off = 0, g = `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="24"/>`;
+  parts.filter(p => p.value > 0).forEach(p => {
+    const len = p.value / tot * C, dash = Math.max(0.5, len - 2);
+    g += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${p.color}" stroke-width="24" stroke-dasharray="${dash} ${C - dash}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})" data-tip="${attr(tipHTML(esc(p.name), [[p.color, 'Ποσό', eur(p.value)], ['', 'Μερίδιο', num1(p.value / tot * 100) + '%']]))}"/>`;
+    off += len;
+  });
+  g += `<text x="${cx}" y="${cx - 2}" text-anchor="middle" style="fill:var(--ink);font-size:18px;font-weight:700">${center.big}</text><text x="${cx}" y="${cx + 16}" text-anchor="middle">${center.small}</text>`;
+  return `<svg class="chart" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${attr(center.small)}">${g}</svg>`;
+}
+function donutBlock(parts, center, total) {
+  const tot = total || parts.reduce((a, p) => a + Math.max(0, p.value), 0) || 1;
+  return `<div class="donutwrap">${donut(parts, center)}<div class="legend">${parts.map(p => `<div class="row" data-tip="${attr(tipHTML(esc(p.name), [[p.color, 'Ποσό', eur(p.value)], ['', 'Μερίδιο', num1(p.value / tot * 100) + '%']]))}"><span><i class="dot" style="background:${p.color}"></i>${esc(p.name)}</span><span>${eur(p.value)} <span class="small">${num(p.value / tot * 100)}%</span></span></div>`).join('')}</div></div>`;
+}
+
+const tipEl = document.createElement('div');
+tipEl.className = 'tip';
+document.body.appendChild(tipEl);
+function placeTip(e, html) {
+  tipEl.innerHTML = html; tipEl.classList.add('on');
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let l = e.clientX + 14, t = e.clientY - h - 12;
+  if (l + w > innerWidth - 8) l = e.clientX - w - 14;
+  if (l < 8) l = 8;
+  if (t < 8) t = e.clientY + 18;
+  tipEl.style.left = l + 'px'; tipEl.style.top = t + 'px';
+}
+function hideTip() {
+  tipEl.classList.remove('on');
+  document.querySelectorAll('svg .xh, svg .xm').forEach(el => el.setAttribute('visibility', 'hidden'));
+}
+function onPointer(e) {
+  const t = e.target && e.target.closest ? e.target : null;
+  if (!t) return hideTip();
+  const svg = t.closest('svg[data-chart]'), c = svg && CHARTS.get(svg.dataset.chart);
+  if (c && c.kind === 'line') {
+    const rc = svg.getBoundingClientRect(), px = (e.clientX - rc.left) * c.W / rc.width;
+    const i = Math.max(0, Math.min(c.n - 1, Math.round((px - c.P.l) / (c.W - c.P.l - c.P.r) * (c.n - 1))));
+    document.querySelectorAll('svg .xh, svg .xm').forEach(el => { if (!svg.contains(el)) el.setAttribute('visibility', 'hidden'); });
+    const xh = svg.querySelector('.xh'); xh.setAttribute('x1', c.x(i)); xh.setAttribute('x2', c.x(i)); xh.setAttribute('visibility', 'visible');
+    svg.querySelectorAll('.xm').forEach((m, k) => { m.setAttribute('cx', c.x(i)); m.setAttribute('cy', c.y(c.series[k].values[i])); m.setAttribute('visibility', 'visible'); });
+    placeTip(e, c.tip(i));
+    return;
+  }
+  const d = t.closest('[data-tip]');
+  if (d) return placeTip(e, d.dataset.tip);
+  hideTip();
+}
+document.addEventListener('pointermove', onPointer);
+document.addEventListener('pointerdown', onPointer);
+document.addEventListener('scroll', hideTip, { passive: true });
+
+const monthName = i => `${i}ος μήνας`;
+const MODE_SER = { salary: ['var(--c1)', 'Όλοι μισθωτοί'], commission: ['var(--c2)', 'Όλοι με ποσοστό'], rent: ['var(--c3)', 'Όλοι με ενοικίαση θέσης'] };
+
+function bridgeStepsCafe(B, T) {
+  const steps = [
+    ['Παραγγελίες', s => { s.sales = clone(T.sales); s.settings.daysPerMonth = T.settings.daysPerMonth; }],
+    ['Τιμές & μενού', s => { s.menu = clone(T.menu); }],
+    ['Προσωπικό', s => { s.staff = clone(T.staff); }],
+    ['Πάγια', s => { s.fixed = clone(T.fixed); }],
+    ['Παραδοχές & λοιπά', s => { Object.assign(s, clone(T)); }]
+  ];
+  let s = clone(B), prev = compute(s).net; const out = [];
+  for (const [label, fn] of steps) { fn(s); const n = compute(s).net; out.push({ label, delta: n - prev }); prev = n; }
+  return out;
+}
+/* ---------- Από τα τωρινά στον Στόχο (ή στο «Παίξε») ---------- */
+const OT_KEYS = ['cutsPerDay', 'otHours', 'otUnit', 'otHoursDay', 'otDays', 'otCutsPerHour'];
+function bridgeSteps(B, T) {
+  if (isCafe(B)) return bridgeStepsCafe(B, T);
+  const steps = [
+    ['Κουρέματα & υπερωρίες', s => s.barbers.forEach(b => { const t = T.barbers.find(x => x.name === b.name); if (t) OT_KEYS.forEach(k => { b[k] = t[k]; }); })],
+    ['Τιμές', s => { s.services = clone(T.services); s.barbers.forEach(b => { const t = T.barbers.find(x => x.name === b.name); if (t) b.ticket = t.ticket; }); }],
+    ['Μισθοί, συμφωνίες, άτομα', s => { s.barbers = clone(T.barbers); s.partners = clone(T.partners); }],
+    ['Πάγια', s => { s.fixed = clone(T.fixed); }],
+    ['Καφές & μπαρίστα', s => { s.barista = clone(T.barista); }],
+    ['Προϊόντα', s => { s.retail = clone(T.retail); }],
+    ['Παραδοχές & λοιπά', s => { Object.assign(s, clone(T)); }]
+  ];
+  let s = clone(B), prev = compute(s).net;
+  const out = [];
+  for (const [label, fn] of steps) { fn(s); const n = compute(s).net; out.push({ label, delta: n - prev }); prev = n; }
+  return out;
+}
+function bridgeHTML(B, T, toName) {
+  const nb = compute(B).net, nt = compute(T).net, steps = bridgeSteps(B, T).filter(x => Math.abs(x.delta) >= 1);
+  const rows = [{ label: 'Τωρινά', from: 0, to: nb, kind: 'tot' }];
+  let c = nb;
+  steps.forEach(x => { rows.push({ label: x.label, from: c, to: c + x.delta, kind: x.delta >= 0 ? 'up' : 'down', delta: x.delta }); c += x.delta; });
+  rows.push({ label: toName, from: 0, to: nt, kind: 'tot2' });
+  const vals = rows.flatMap(r => [r.from, r.to]).concat(0), lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1;
+  const pos = v => (v - lo) / span * 100;
+  const color = { tot: 'var(--c8)', tot2: 'var(--accent)', up: 'var(--pos)', down: 'var(--neg)' };
+  return `<div class="wf">${rows.map(r => {
+    const a = Math.min(r.from, r.to), b = Math.max(r.from, r.to);
+    const txt = r.kind.startsWith('tot') ? eur(r.to) : `${r.delta >= 0 ? '+' : '−'}${eur(Math.abs(r.delta))}`;
+    return `<div class="wfr${r.kind.startsWith('tot') ? ' t' : ''}" data-tip="${attr(tipHTML(esc(r.label), [['', r.kind.startsWith('tot') ? 'Καθαρό/μήνα' : 'Αλλαγή στο καθαρό/μήνα', txt]]))}"><span class="wl">${esc(r.label)}</span><div class="wt">${lo < 0 ? `<i class="z" style="left:${pos(0)}%"></i>` : ''}<div class="wb" style="left:${pos(a)}%;width:${Math.max(0.6, pos(b) - pos(a))}%;background:${color[r.kind]}"></div></div><span class="wv ${r.kind === 'up' ? 'pos' : r.kind === 'down' ? 'neg' : ''}">${txt}</span></div>`;
+  }).join('')}</div>`;
+}
+function fBridge() {
+  const box = $('ov-bridge'); if (!box) return;
+  const to = VIEW === 'play' ? cur('play') : cur('target');
+  const card = box.closest('.card');
+  if (!to) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const B = cur('base'), toName = VIEW === 'play' ? 'Παίξε' : 'Στόχος';
+  $('ov-bridge-title').textContent = `Από τα τωρινά ${VIEW === 'play' ? 'στο «Παίξε»' : 'στον Στόχο'}`;
+  // σωρευτικό ταμείο: δύο γραμμές
+  const cB = cashflow(B, capexTotals(B, compute(B))), cT = cashflow(to, capexTotals(to, compute(to)));
+  const H = Math.min(cB.H, cT.H), vB = [cB.start, ...cB.cum.slice(0, H)], vT = [cT.start, ...cT.cum.slice(0, H)];
+  const w = cw('ov-bridge-cash'), step = w < 600 ? 12 : 6, ticks = []; for (let i = 0; i <= H; i += step) ticks.push(i);
+  const ser = [{ name: 'Τωρινά', color: 'var(--c8)', values: vB, dash: true }, { name: toName, color: 'var(--accent)', values: vT }];
+  // κουρέματα ανά κουρέα: τωρινά → στόχος
+  const RB = compute(B), RT = compute(to), d = S.settings.daysPerMonth;
+  const names = [...new Set([...B.barbers.map(x => x.name), ...to.barbers.map(x => x.name)])];
+  const cutRows = names.map(n => {
+    const b = B.barbers.find(x => x.name === n), t = to.barbers.find(x => x.name === n);
+    const cb = b ? +b.cutsPerDay || 0 : null, ct = t ? +t.cutsPerDay || 0 : null;
+    const ob = b ? otMonthly(b, B.settings) : 0, ot = t ? otMonthly(t, to.settings) : 0;
+    const diff = (ct ?? 0) - (cb ?? 0);
+    return `<tr><td>${esc(n)}</td><td class="num">${cb == null ? '—' : num1(cb)}${ob ? ` <span class="small">+${num1(ob)}ώ υπερ.</span>` : ''}</td><td class="num">${ct == null ? '—' : num1(ct)}${ot ? ` <span class="small">+${num1(ot)}ώ υπερ.</span>` : ''}</td><td class="num ${diff > 0 ? 'pos' : diff < 0 ? 'neg' : ''}">${diff ? (diff > 0 ? '+' : '−') + num1(Math.abs(diff)) : '—'}</td></tr>`;
+  }).join('');
+  const dc = RT.clients - RB.clients;
+  const cutsTable = `<div class="sub2">Κουρέματα</div><div class="scroll"><table class="tbl"><tr><th>Κουρέας</th><th class="num">Τωρινά/ημέρα</th><th class="num">${toName}/ημέρα</th><th class="num">Διαφορά</th></tr>${cutRows}
+    <tr style="font-weight:700"><td>Πελάτες/μήνα</td><td class="num">${num(RB.clients)}</td><td class="num">${num(RT.clients)}</td><td class="num ${dc > 0 ? 'pos' : dc < 0 ? 'neg' : ''}">${Math.round(dc) ? (dc > 0 ? '+' : '−') + num(Math.abs(dc)) : '—'}</td></tr>
+    <tr><td>Πελάτες/ημέρα</td><td class="num">${num(RB.clients / d)}</td><td class="num">${num(RT.clients / to.settings.daysPerMonth)}</td><td></td></tr>
+    <tr><td>Μέση απόδειξη</td><td class="num">${eur2(RB.avgTicket)}</td><td class="num">${eur2(RT.avgTicket)}</td><td class="num">${Math.abs(RT.avgTicket - RB.avgTicket) >= 0.01 ? (RT.avgTicket > RB.avgTicket ? '+' : '−') + eur2(Math.abs(RT.avgTicket - RB.avgTicket)) : '—'}</td></tr></table></div>`;
+  box.innerHTML = `<p class="small" style="margin-top:-6px">Πώς αλλάζει το καθαρό κέρδος/μήνα, βήμα-βήμα, από τα τωρινά νούμερα ${VIEW === 'play' ? 'σε αυτά που παίζεις' : 'στον Στόχο'}.</p>` + bridgeHTML(B, to, toName) + cutsTable;
+  setHTML('ov-bridge-cash', legend(ser.map(x => [x.color, x.name, x.dash ? 'dash' : ''])) + lineChart({
+    w, n: H + 1, series: ser, ticks, xLabel: i => i === 0 ? (w < 600 ? '0' : 'Έναρξη') : i + 'ος', label: 'Σωρευτικό ταμείο: τωρινά και ' + toName,
+    marks: [cT.payback && cT.payback <= H ? { i: cT.payback, v: vT[cT.payback], label: `${toName}: απόσβεση μήνας ${cT.payback}` } : null].filter(Boolean),
+    tip: i => tipHTML(i === 0 ? 'Έναρξη' : monthName(i), [['var(--c8)', 'Τωρινά', eur(vB[i])], ['var(--accent)', toName, eur(vT[i])], ['', 'Διαφορά', eur(vT[i] - vB[i])]])
+  }) + `<p class="small">Απόσβεση: τωρινά ${cB.payback ? cB.payback + 'ος μήνας' : '> ' + cB.H + ' μήνες'} · ${toName} ${cT.payback ? cT.payback + 'ος μήνας' : '> ' + cT.H + ' μήνες'}.</p>`);
+}
+
+/* ---------- Overview ---------- */
+function rOverview() {
+  return `
+  <h2>Πόσο βγάζει το μαγαζί</h2>
+  <p class="lead">${isCafe(S) ? `Πιτσαρία με delivery και take-away. Άλλαξε παραγγελίες και τιμές· όλα τα νούμερα ενημερώνονται αμέσως. Τα ποσά είναι μηνιαία, χωρίς ΦΠΑ, εκτός αν γράφει «με ΦΠΑ».` : `Κουρείο 75 τ.μ. στην Καλαμάτα με ${S.barbers.length} θέσεις και γωνιά καφέ. Άλλαξε πόσους κουρεύει ο καθένας και τις τιμές· όλα τα νούμερα ενημερώνονται αμέσως. Τα ποσά είναι μηνιαία, χωρίς ΦΠΑ, εκτός αν γράφει «με ΦΠΑ». Πέρνα το δάχτυλο ή το ποντίκι πάνω από τα διαγράμματα για λεπτομέρειες.`}</p>
+  <div class="kgrid" id="ov-kpis"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Γρήγορες ρυθμίσεις</h3>
+      ${isCafe(S) ? `<div class="slider"><div class="top"><span>Παραγγελίες την ημέρα</span><span><b data-show="sales.ordersPerDay">${S.sales.ordersPerDay}</b> <span class="small">παραγγ./ημέρα</span></span></div>
+          <input type="range" min="0" max="500" step="5" data-k="sales.ordersPerDay" data-t="n" value="${S.sales.ordersPerDay}"></div>
+        <div class="fields">${field('sales.itemsPerOrder', 'Τεμάχια ανά παραγγελία', { step: 0.05 })}${field('settings.daysPerMonth', 'Ημέρες λειτουργίας/μήνα', { step: 1 })}</div>
+        <div class="fields" style="margin-top:6px">${S.menu.map((x, i) => field(`menu.${i}.price`, esc(x.name), { suf: '€', step: 0.1 })).join('')}</div>` : S.barbers.map((b, i) => `
+        <div class="slider">
+          <div class="top"><span>${esc(b.name)} <span class="mode">${MODES[b.mode].label}</span></span><span><b data-show="barbers.${i}.cutsPerDay">${b.cutsPerDay}</b> <span class="small">κουρ./ημέρα</span></span></div>
+          <input type="range" min="0" max="24" step="1" data-k="barbers.${i}.cutsPerDay" data-t="n" value="${b.cutsPerDay}">
+        </div>`).join('') + `<div class="fields" style="margin-top:6px">${S.services.map((x, i) => field(`services.${i}.price`, esc(x.name), { suf: '€', step: 0.5 })).join('')}</div>`}
+      <div class="note" id="ov-ticket"></div>
+    </div>
+    <div class="card"><h3>Μηνιαίος λογαριασμός (πλήρης λειτουργία, 1ο έτος)</h3><div id="ov-pl"></div></div>
+  </div>
+  <div class="card sec" style="display:none"><h3 id="ov-bridge-title">Από τα τωρινά στον Στόχο</h3><div id="ov-bridge"></div><div class="sub2">Σωρευτικό ταμείο</div><div id="ov-bridge-cash"></div></div>
+  <div class="card sec">
+    <h3>Ταμείο εταίρων από την πρώτη μέρα</h3>
+    <p class="small" style="margin-top:-6px" id="ov-cf-sub"></p>
+    <div id="ov-cf"></div>
+    <div class="sub2">Αποτέλεσμα κάθε μήνα</div>
+    <div id="ov-mb"></div>
+    <div class="sub2">Ανά έτος</div>
+    <div class="scroll" id="ov-years"></div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Πού πάνε τα έσοδα κάθε μήνα</h3><div id="ov-donut"></div></div>
+    <div class="card"><h3>${isCafe(S) ? 'Πού πάει κάθε παραγγελία' : 'Πού πάει κάθε κούρεμα'}</h3><div id="ov-cut"></div></div>
+  </div>
+  ${isCafe(S) ? '' : `<div class="card sec"><div class="cathd" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Τι φέρνει κάθε εργαζόμενος</h3>${periodSeg()}</div><div id="ov-workers" style="margin-top:10px"></div></div>`}
+  ${isCafe(S) ? '' : `<div class="card sec">
+    <h3>Μισθός, ποσοστό ή ενοικίαση;</h3>
+    <p class="small" style="margin-top:-6px">Καθαρό κέρδος/μήνα αν όλοι οι κουρείς (εκτός εταίρων) δούλευαν με το ίδιο μοντέλο, ανάλογα με το πόσα κουρέματα κάνουν.</p>
+    <div class="models" id="ov-models"></div>
+    <div id="ov-mline" style="margin-top:12px"></div>
+    <div class="note" id="ov-models-note"></div>
+  </div>`}
+  <div class="card sec">
+    <h3>Καθαρό κέρδος/μήνα ανά ${isCafe(S) ? 'παραγγελίες' : 'κουρέματα'} και τιμή</h3>
+    <p class="small" style="margin-top:-6px">${isCafe(S) ? 'Μετά από φόρο. Παραγγελίες την ημέρα (γραμμή) με μέση απόδειξη της στήλης (με ΦΠΑ).' : 'Μετά από φόρο. Κάθε κουρέας κάνει τα κουρέματα της γραμμής, με τη μέση απόδειξη της στήλης (με ΦΠΑ).'}</p>
+    <div class="scroll" id="ov-heat"></div>
+  </div>`;
+}
+
+function fOverview(R) {
+  const C = capexTotals(S, R), CF = cashflow(S, C), BE = breakeven(S);
+  const st = S.settings, lp = CF.loan;
+  const own = C.net, cafe = isCafe(S);
+  setHTML('ov-kpis', [
+    ['Τζίρος/μήνα (με ΦΠΑ)', eur(R.grossReceipts + (R.rev.chairRent || 0) * (1 + (st.vatServices || 0) / 100)), `${num(R.clients)} ${cafe ? 'παραγγελίες' : 'πελάτες'}`],
+    ['Κέρδος προ φόρων', `<span class="${sgn(R.preTax)}">${eur(R.preTax)}</span>`, `${eur(R.preTax * 12)} / έτος`],
+    ['Καθαρό μετά φόρων', `<span class="${sgn(R.net)}">${eur(R.net)}</span>`, `${eur(R.net * 12)} / έτος`],
+    ['Κεφάλαιο εταίρων', eur(C.net), (C.loan || C.grant) ? `σύνολο ${eur(C.total)}${C.loan ? ` − δάνειο ${eur(C.loan)}` : ''}${C.grant ? ` − επιδότηση ${eur(C.grant)}` : ''}` : `έξοδα ${eur(C.spend)} + αποθεματικό ${eur(C.reserve)}`],
+    ['Απόσβεση', CF.payback ? `${CF.payback} μήνες` : `> ${CF.H} μήνες`, CF.payback ? `με σταδιακή εκκίνηση ${st.rampMonths} μηνών` : 'δεν αποσβένεται στο διάστημα'],
+    ['Νεκρό σημείο', BE.cpd != null ? `${num1(BE.cpd)} ${BE.unit}` : '—', BE.cpd != null ? (cafe ? `σήμερα ${num(BE.avg)}` : `ανά κουρέα (σήμερα ${num1(BE.avg)})`) : 'δεν υπάρχουν μισθωτοί/ποσοστό']
+  ].map(([l, v, e]) => `<div class="card kpi"><span>${l}</span><b>${v}</b><em>${e}</em></div>`).join(''));
+
+  if (cafe) setHTML('ov-ticket', `Μέση παραγγελία <b>${eur2(R.avgTicket)}</b> με ΦΠΑ (${eur2(R.avgTicket / (1 + st.vatCafe / 100))} καθαρά) · κόστος υλικών ${num1(R.cogsPct * 100)}% της τιμής. Αλλάζεις μενού στην καρτέλα «Μενού & πωλήσεις».`);
+  else setHTML('ov-ticket', `Μέση απόδειξη <b>${eur2(R.avgTicket)}</b> με ΦΠΑ (${eur2(R.avgTicket / (1 + st.vatServices / 100))} καθαρά), με βάση το μείγμα υπηρεσιών. Αλλάζεις μείγμα στην καρτέλα «Κουρείς & τιμές».`);
+
+  const r = R.rev, c = R.cost;
+  if (cafe) setHTML('ov-pl',
+    row('Πωλήσεις (χωρίς ΦΠΑ)', eur(R.revenue), 'sub') +
+    row('Προσωπικό (με εισφορές)', '−' + eur(c.staff)) +
+    row(`Πρώτες ύλες & συσκευασίες (${num1(R.cogsPct * 100)}%)`, '−' + eur(c.cogs)) +
+    (c.platform ? row(`Προμήθειες πλατφορμών delivery (${num1(+st.deliveryShare || 0)}% των παραγγελιών)`, '−' + eur(c.platform)) : '') +
+    row('Πάγια (ενοίκιο, ρεύμα, λογιστής…)', '−' + eur(c.fixed)) +
+    row('Προμήθειες καρτών', '−' + eur(c.card)) +
+    row('Κέρδος προ φόρων', `<span class="${sgn(R.preTax)}">${eur(R.preTax)}</span>`, 'sub') +
+    row(`Φόρος εταιρείας ${st.corpTax}%`, '−' + eur(R.tax)) +
+    row('Καθαρό κέρδος', `<span class="${sgn(R.net)}">${eur(R.net)}</span>`, 'tot') +
+    (lp.pay ? row(`Δόση δανείου (${num(lp.L)} € / ${num1(lp.N / 12)} έτη)`, '−' + eur(lp.pay)) + row('Μένει μετά τη δόση', `<span class="${sgn(R.net - lp.pay)}">${eur(R.net - lp.pay)}</span>`, 'sub') : '') +
+    row(`Προς διανομή (μετά φόρο μερισμάτων ${st.dividendTax}%)`, eur(Math.max(0, R.net - lp.pay) * (1 - st.dividendTax / 100))));
+  else setHTML('ov-pl',
+    row('Κουρέματα (μισθωτοί, ποσοστό, εταίροι)', eur(r.services)) +
+    (r.chairRent ? row('Ενοίκια θέσεων', eur(r.chairRent)) : '') +
+    (r.coffee ? row('Πωλήσεις καφέ', eur(r.coffee)) : '') +
+    (r.retail ? row('Πωλήσεις προϊόντων', eur(r.retail)) : '') +
+    row('Σύνολο εσόδων', eur(R.revenue), 'sub') +
+    row('Μισθοί & αμοιβές κουρέων', '−' + eur(c.staff)) +
+    (c.partner ? row(`Αμοιβή εταίρων επί τζίρου (${R.barbers.filter(b => b.partnerFee).map(b => esc(b.name)).join(', ')})`, '−' + eur(c.partner)) : '') +
+    (c.barista ? row('Μπαρίστα (με εισφορές)', '−' + eur(c.barista)) : '') +
+    row('Πάγια (ενοίκιο, ρεύμα, λογιστής…)', '−' + eur(c.fixed)) +
+    row('Αναλώσιμα κουρείου', '−' + eur(c.consum)) +
+    (c.coffee ? row('Πρώτη ύλη καφέ', '−' + eur(c.coffee)) : '') +
+    (c.retail ? row('Κόστος προϊόντων', '−' + eur(c.retail)) : '') +
+    row('Προμήθειες καρτών', '−' + eur(c.card)) +
+    row('Κέρδος προ φόρων', `<span class="${sgn(R.preTax)}">${eur(R.preTax)}</span>`, 'sub') +
+    row(`Φόρος εταιρείας ${st.corpTax}%`, '−' + eur(R.tax)) +
+    row('Καθαρό κέρδος', `<span class="${sgn(R.net)}">${eur(R.net)}</span>`, 'tot') +
+    (lp.pay ? row(`Δόση δανείου (${num(lp.L)} € / ${num1(lp.N / 12)} έτη)`, '−' + eur(lp.pay)) + row('Μένει μετά τη δόση', `<span class="${sgn(R.net - lp.pay)}">${eur(R.net - lp.pay)}</span>`, 'sub') : '') +
+    row(`Προς διανομή (μετά φόρο μερισμάτων ${st.dividendTax}%)`, eur(Math.max(0, R.net - lp.pay) * (1 - st.dividendTax / 100))));
+
+  // cashflow line
+  setHTML('ov-cf-sub', `Ξεκινά από ${eur(CF.start)} (έξοδα έναρξης + απρόβλεπτα${lp.L ? ' − δάνειο' : ''}${C.grant && (+S.finance.grantMonth || 1) <= 1 ? ' − επιδότηση' : ''})${C.grant && (+S.finance.grantMonth || 1) > 1 ? `· η επιδότηση των ${eur(C.grant)} μπαίνει τον ${num(S.finance.grantMonth)}ο μήνα` : ''}. Πρώτος μήνας στο ${st.rampStart}% της πελατείας, πλήρης μετά από ${st.rampMonths} μήνες· τιμές +${num1(st.priceGrowth)}%, μισθοί +${num1(st.wageGrowth)}%, πάγια +${num1(st.costGrowth)}% τον χρόνο. ` +
+    `Χαμηλότερο σημείο: <b>${eur(CF.min)}</b>. ` + (CF.payback ? `Τα λεφτά επιστρέφουν τον <b>${CF.payback}ο μήνα</b>.` : `<b class="neg">Δεν επιστρέφουν μέσα σε ${CF.H} μήνες.</b>`) +
+    (-CF.min > -CF.start + C.reserve ? ` <b class="neg">Το ταμείο πέφτει ${eur(-CF.min + CF.start)} κάτω από την αρχική επένδυση — το αποθεματικό των ${eur(C.reserve)} δεν φτάνει.</b>` : ''));
+  const w = cw('ov-cf'), narrow = w < 600, H = CF.H;
+  const vals = [CF.start, ...CF.cum];
+  const step = narrow ? 12 : 6, ticks = [];
+  for (let i = 0; i <= H; i += step) ticks.push(i);
+  setHTML('ov-cf', lineChart({
+    w, n: H + 1, label: 'Σωρευτικό ταμείο εταίρων ανά μήνα', area: true,
+    series: [{ name: 'Ταμείο', color: 'var(--accent)', values: vals }],
+    ticks, xLabel: i => i === 0 ? (w < 600 ? '0' : 'Έναρξη') : i + 'ος',
+    marks: CF.payback ? [{ i: CF.payback, v: vals[CF.payback], label: `απόσβεση · μήνας ${CF.payback}` }] : [],
+    tip: i => tipHTML(i === 0 ? 'Έναρξη' : monthName(i), [['var(--accent)', 'Σωρευτικά', eur(vals[i])]].concat(i ? [['', 'Αυτόν τον μήνα', eur(CF.monthly[i - 1])], ['', 'Πελατεία', num(rampK(S, i) * 100) + '%']] : []))
+  }));
+  const mt = []; for (let i = 0; i < H; i += step) mt.push(i);
+  setHTML('ov-mb', barChart({
+    w, values: CF.monthly, ticks: mt, xLabel: i => (i + 1) + 'ος', label: 'Ταμειακό αποτέλεσμα ανά μήνα',
+    tip: i => tipHTML(monthName(i + 1), [[CF.monthly[i] >= 0 ? 'var(--pos)' : 'var(--neg)', 'Αποτέλεσμα', eur(CF.monthly[i])], ['', 'Πελατεία', num(rampK(S, i + 1) * 100) + '%']])
+  }));
+  const Y = CF.years;
+  setHTML('ov-years', `<table class="tbl yrs"><tr><th></th>${Y.map((_, i) => `<th>${i + 1}ο έτος</th>`).join('')}</tr>
+    <tr><td>${cafe ? 'Παραγγελίες' : 'Πελάτες'}</td>${Y.map(y => `<td>${num(y.clients)}</td>`).join('')}</tr>
+    <tr><td>Τζίρος (με ΦΠΑ)</td>${Y.map(y => `<td>${eur(y.gross)}</td>`).join('')}</tr>
+    <tr><td>Έσοδα</td>${Y.map(y => `<td>${eur(y.rev)}</td>`).join('')}</tr>
+    <tr><td>Έξοδα</td>${Y.map(y => `<td>−${eur(y.costs)}</td>`).join('')}</tr>
+    <tr><td>Φόρος</td>${Y.map(y => `<td>−${eur(y.tax)}</td>`).join('')}</tr>
+    <tr style="font-weight:700"><td>Καθαρό κέρδος</td>${Y.map(y => `<td class="${sgn(y.net)}">${eur(y.net)}</td>`).join('')}</tr>
+    ${lp.L ? `<tr><td>Δόσεις δανείου</td>${Y.map(y => `<td>−${eur(y.loan)}</td>`).join('')}</tr>` : ''}
+    ${Y.some(y => y.grant) ? `<tr><td>Επιδότηση${S.finance.grantNonRepay === false ? '' : ' (δεν επιστρέφεται)'}</td>${Y.map(y => `<td>${y.grant ? eur(y.grant) : '—'}</td>`).join('')}</tr>` : ''}
+    ${Y.some(y => y.grantRepay) ? `<tr><td>Επιστροφή επιδότησης</td>${Y.map(y => `<td>${y.grantRepay ? '−' + eur(y.grantRepay) : '—'}</td>`).join('')}</tr>` : ''}
+    <tr><td>Ταμείο τέλος έτους</td>${Y.map(y => `<td class="${sgn(y.end)}">${eur(y.end)}</td>`).join('')}</tr></table>`);
+
+  // donut: where revenue goes
+  const dParts = cafe ? [
+    { name: 'Προσωπικό', value: c.staff, color: SER[0] },
+    { name: 'Πρώτες ύλες & συσκευασίες', value: c.cogs, color: SER[3] },
+    { name: 'Πλατφόρμες delivery', value: c.platform || 0, color: SER[2] },
+    { name: 'Πάγια', value: c.fixed, color: SER[1] },
+    { name: 'Προμήθειες καρτών', value: c.card, color: SER[7] },
+    { name: 'Φόρος', value: R.tax, color: SER[6] },
+    { name: R.net >= 0 ? 'Καθαρό κέρδος' : 'Ζημιά', value: Math.max(0, R.net), color: SER[5] }
+  ].filter(p => p.value > 0.5) : [
+    { name: 'Κουρείς (μισθοί/ποσοστά)', value: c.staff, color: SER[0] },
+    { name: 'Πάγια', value: c.fixed, color: SER[1] },
+    { name: 'Μπαρίστα', value: c.barista, color: SER[2] },
+    { name: 'Εταίροι (% τζίρου)', value: c.partner || 0, color: SER[4] },
+    { name: 'Αναλώσιμα, καφές, προϊόντα', value: c.consum + c.coffee + c.retail, color: SER[3] },
+    { name: 'Προμήθειες καρτών', value: c.card, color: SER[7] },
+    { name: 'Φόρος', value: R.tax, color: SER[6] },
+    { name: R.net >= 0 ? 'Καθαρό κέρδος' : 'Ζημιά', value: Math.max(0, R.net), color: SER[5] }
+  ].filter(p => p.value > 0.5);
+  setHTML('ov-donut', `<p class="small" style="margin-top:-6px">Από τα ${eur(R.revenue)} εσόδων του μήνα (χωρίς ΦΠΑ).</p>` + donutBlock(dParts, { big: eur(R.revenue), small: 'έσοδα/μήνα' }));
+
+  if ($('ov-workers')) setHTML('ov-workers', workersChart(R, true));
+  fBridge();
+  // per-cut / per-order
+  if (cafe) {
+    const n = R.clients || 1, g = R.grossReceipts / n, vat = g - R.revenue / n;
+    const parts = [['ΦΠΑ', vat, SER[7]], ['Πρώτες ύλες & συσκευασίες', c.cogs / n, SER[3]], ['Προσωπικό', c.staff / n, SER[0]], ['Ενοίκιο & πάγια', c.fixed / n, SER[1]],
+      ['Πλατφόρμες', (c.platform || 0) / n, SER[2]], ['POS', c.card / n, SER[4]], ['Φόρος', R.tax / n, SER[6]], [R.net >= 0 ? 'Κέρδος' : 'Ζημιά', R.net / n, SER[5]]];
+    const tot = parts.reduce((a, p) => a + Math.max(0, p[1]), 0) || 1;
+    setHTML('ov-cut', `<p class="small" style="margin-top:-6px">Μέση παραγγελία ${eur2(g)} με ΦΠΑ.</p>
+      <div class="stack">${parts.filter(p => p[1] > 0).map(p => `<div style="width:${p[1] / tot * 100}%;background:${p[2]};border-right:2px solid var(--surface)" data-tip="${attr(tipHTML(p[0], [[p[2], 'Ανά παραγγελία', eur2(p[1])], ['', 'Μερίδιο', num(p[1] / g * 100) + '%']]))}"></div>`).join('')}</div>
+      <div class="legend">${parts.map(p => `<div class="row"><span><i class="dot" style="background:${p[2]}"></i>${p[0]}</span><span class="${p[1] < 0 ? 'neg' : ''}">${eur2(p[1])}</span></div>`).join('')}</div>`);
+  } else if (R.shopCuts > 0) {
+    const n = R.shopCuts, g = R.shopGross / n;
+    const vat = (R.shopGross - R.shopNet) / n;
+    const staff = c.staff / n, cons = c.consum / n;
+    const cardc = R.barbers.reduce((a, b) => a + b.card, 0) / n;
+    const tax = R.tax / n, prof = R.net / n;
+    const over = g - vat - staff - cons - cardc - tax - prof;
+    const parts = [
+      ['ΦΠΑ', vat, SER[7]], ['Κουρέας (μισθός/ποσοστό)', staff, SER[0]], ['Ενοίκιο, μπαρίστα, πάγια', over, SER[1]],
+      ['Αναλώσιμα & POS', cons + cardc, SER[3]], ['Φόρος', tax, SER[6]], [prof >= 0 ? 'Κέρδος' : 'Ζημιά', prof, SER[5]]
+    ];
+    const tot = parts.reduce((a, p) => a + Math.max(0, p[1]), 0) || 1;
+    setHTML('ov-cut', `<p class="small" style="margin-top:-6px">Μέση απόδειξη ${eur2(g)} — από κουρέματα που εισπράττει το μαγαζί.</p>
+      <div class="stack">${parts.filter(p => p[1] > 0).map(p => `<div style="width:${p[1] / tot * 100}%;background:${p[2]};border-right:2px solid var(--surface)" data-tip="${attr(tipHTML(p[0], [[p[2], 'Ανά κούρεμα', eur2(p[1])], ['', 'Μερίδιο', num(p[1] / g * 100) + '%']]))}"></div>`).join('')}</div>
+      <div class="legend">${parts.map(p => `<div class="row"><span><i class="dot" style="background:${p[2]}"></i>${p[0]}</span><span class="${p[1] < 0 ? 'neg' : ''}">${eur2(p[1])}</span></div>`).join('')}</div>`);
+  } else setHTML('ov-cut', '<p class="small">Όλοι οι κουρείς είναι σε ενοικίαση θέσης — το μαγαζί δεν εισπράττει κουρέματα.</p>');
+
+  if (!cafe) {
+  // models
+  const ms = ['salary', 'commission', 'rent'].map(m => ({ m, R: compute(S, { mode: m }) }));
+  const best = ms.reduce((a, b) => b.R.net > a.R.net ? b : a);
+  setHTML('ov-models', ms.map(({ m, R: x }) => {
+    const C2 = capexTotals(S, x);
+    return `<div class="model ${m === best.m ? 'best' : ''}"><span class="small"><i class="dot" style="background:${MODE_SER[m][0]};margin-right:6px"></i>${MODE_SER[m][1]}</span><b class="${sgn(x.net)}">${eur(x.net)}</b><span class="small">καθαρό/μήνα · αποθεματικό ${eur(C2.reserve)}</span></div>`;
+  }).join(''));
+  const cps = []; for (let v = 4; v <= 18; v++) cps.push(v);
+  const mser = ['salary', 'commission', 'rent'].map(m => ({ name: MODE_SER[m][1], color: MODE_SER[m][0], values: cps.map(v => compute(S, { mode: m, cpd: v }).net) }));
+  const mw = cw('ov-mline');
+  setHTML('ov-mline', legend(mser.map(sr => [sr.color, sr.name])) + lineChart({
+    w: mw, n: cps.length, label: 'Καθαρό κέρδος ανά μοντέλο και κουρέματα/ημέρα', series: mser,
+    ticks: cps.map((_, i) => i).filter(i => i % 2 === 0), xLabel: i => String(cps[i]),
+    vline: BE.avg >= 4 && BE.avg <= 18 ? { at: BE.avg - 4, label: `σήμερα ${num1(BE.avg)}` } : null,
+    tip: i => tipHTML(`${cps[i]} κουρέματα/ημέρα ανά κουρέα`, mser.map(sr => [sr.color, sr.name, eur(sr.values[i])]))
+  }));
+  // crossover salary vs commission
+  let cross = null;
+  for (let i = 1; i < cps.length; i++) { const a = mser[0].values[i - 1] - mser[1].values[i - 1], b = mser[0].values[i] - mser[1].values[i]; if (a < 0 && b >= 0) { cross = cps[i - 1] + a / (a - b); break; } }
+  const avgB = S.barbers.filter(b => b.mode !== 'partner');
+  const rentAvg = avgB.length ? avgB.reduce((a, b) => a + (+b.rent || 0), 0) / avgB.length : 0;
+  const pctAvg = avgB.length ? avgB.reduce((a, b) => a + (+b.barberPct || 0), 0) / avgB.length : 0;
+  setHTML('ov-models-note', `Ενοίκιο θέσης ~${eur(rentAvg)}/μήνα, ποσοστό κουρέα ~${num(pctAvg)}%. ` +
+    (cross ? `<b>Οι μισθωτοί συμφέρουν από ~${num1(cross)} κουρέματα/ημέρα και πάνω</b>· κάτω από αυτό συμφέρει το ποσοστό. ` : '') +
+    `Μισθωτοί = μεγαλύτερο κέρδος όταν κουρεύουν πολύ, αλλά σταθερό κόστος όταν το μαγαζί είναι άδειο. Ενοικίαση = μικρό αλλά σίγουρο έσοδο.`);
+
+  }
+  // heat
+  const unitH = cafe ? 'παραγγ./ημέρα' : 'κουρ./ημέρα';
+  const base0 = cafe ? Math.max(40, Math.round(BE.avg / 20) * 20) : 0;
+  const rows = cafe ? [-80, -40, 0, 40, 80, 120].map(d => Math.max(0, base0 + d)) : [6, 8, 10, 12, 14, 16];
+  const cols = cafe ? [-1, -0.5, 0, 0.5, 1, 1.5].map(d => Math.round((R.avgTicket + d) * 10) / 10) : [12, 14, 16, 18, 20, 22];
+  const hv = rows.map(rr => cols.map(t => compute(S, { cpd: rr, ticket: t }).net));
+  const mx = Math.max(1, ...hv.flat().map(Math.abs));
+  const curR = rows.reduce((a, b) => Math.abs(b - BE.avg) < Math.abs(a - BE.avg) ? b : a);
+  const curC = cols.reduce((a, b) => Math.abs(b - R.avgTicket) < Math.abs(a - R.avgTicket) ? b : a);
+  setHTML('ov-heat', `<table class="heat"><tr><th>${unitH}</th>${cols.map(cc => `<th>${num1(cc)} €</th>`).join('')}</tr>${rows.map((rr, i) => `<tr><th>${rr}</th>${cols.map((cc, j) => {
+    const v = hv[i][j], a = Math.min(1, Math.abs(v) / mx) * 0.85 + 0.08;
+    const bg = v >= 0 ? `color-mix(in srgb,var(--pos) ${a * 100}%,var(--surface))` : `color-mix(in srgb,var(--neg) ${a * 100}%,var(--surface))`;
+    const fg = a > 0.5 ? '#fff' : 'var(--ink)';
+    return `<td style="background:${bg};color:${fg}" class="${rr === curR && cc === curC ? 'cur' : ''}" data-tip="${attr(tipHTML(`${rr} ${unitH} × ${cc} €`, [['', 'Καθαρό/μήνα', eur(v)], ['', 'Καθαρό/έτος', eur(v * 12)]]))}">${kEur(v)}</td>`;
+  }).join('')}</tr>`).join('')}</table><p class="small">Περίγραμμα = πιο κοντά στα σημερινά νούμερα.</p>`);
+}
+
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw || 1))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+/* ---------- Ελάχιστα: τι χρειάζεται για να μη μπαίνει μέσα το μαγαζί ---------- */
+// μικρότερο x στο [lo,hi] με f(x) >= 0 (f αύξουσα). null αν δεν φτάνει ούτε στο hi.
+function solveMin(f, lo, hi, it = 40) {
+  if (f(hi) < 0) return null;
+  if (f(lo) >= 0) return lo;
+  for (let k = 0; k < it; k++) { const m = (lo + hi) / 2; if (f(m) >= 0) hi = m; else lo = m; }
+  return hi;
+}
+// μεγαλύτερο x στο [lo,hi] με f(x) >= 0 (f φθίνουσα)
+function solveMax(f, lo, hi, it = 40) {
+  if (f(lo) < 0) return null;
+  if (f(hi) >= 0) return hi;
+  for (let k = 0; k < it; k++) { const m = (lo + hi) / 2; if (f(m) >= 0) lo = m; else hi = m; }
+  return lo;
+}
+const withS = (mut) => { const s = clone(S); mut(s); return s; };
+
+function rMinimums() {
+  return `
+  <h2>Ελάχιστα για να μη μπαίνει μέσα</h2>
+  <p class="lead">Πόσα πρέπει να γίνονται τουλάχιστον για να μη χάνει λεφτά το μαγαζί, όταν όλα τα άλλα μένουν όπως τα έχετε βάλει. Υπολογίζεται σε πλήρη λειτουργία, μετά από φόρο και αφού πληρωθούν όλοι.</p>
+  <div class="card">
+    <div class="fields">${field('settings.goalNet', 'Θέλουμε να μένουν καθαρά τουλάχιστον', { suf: '€/μήνα', step: 100, help: '0 = απλώς να μη μπαίνει μέσα' })}</div>
+    <div id="mn-now" class="note"></div>
+  </div>
+  <div class="grid g3 sec" id="mn-cards"></div>
+  <div class="card sec"><h3>Καθαρό κέρδος ανάλογα με ${isCafe(S) ? 'τις παραγγελίες' : 'τα κουρέματα'}</h3><p class="small" style="margin-top:-6px">${isCafe(S) ? 'Παραγγελίες την ημέρα.' : 'Αν κάθε κουρέας κάνει τόσα κουρέματα την ημέρα.'} Κάτω από τη γραμμή του μηδέν το μαγαζί μπαίνει μέσα.</p><div id="mn-ch-cuts"></div></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Καθαρό κέρδος ανάλογα με την τιμή</h3><p class="small" style="margin-top:-6px">${isCafe(S) ? 'Μέση παραγγελία με ΦΠΑ, με τις σημερινές παραγγελίες.' : 'Μέση απόδειξη κουρέματος με ΦΠΑ, με τα σημερινά κουρέματα.'}</p><div id="mn-ch-price"></div></div>
+    <div class="card" id="mn-coffee-card"><h3>Καθαρό κέρδος ανάλογα με τον καφέ</h3><p class="small" style="margin-top:-6px">Καφέδες που πωλούνται την ημέρα.</p><div id="mn-ch-coffee"></div></div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Ελάχιστες τιμές</h3><p class="small" style="margin-top:-6px">Αν ανέβουν όλες οι τιμές με την ίδια αναλογία και οι πωλήσεις μείνουν ίδιες.</p><div id="mn-prices"></div></div>
+    <div class="card"><h3>${isCafe(S) ? 'Κάθε υπάλληλος για να βγαίνει' : 'Κάθε κουρέας για να βγάζει το κόστος του'}</h3><p class="small" style="margin-top:-6px">${isCafe(S) ? 'Πόσες παραγγελίες την ημέρα χρειάζονται μόνο για να πληρωθεί ο μισθός του (από το μικτό κέρδος των παραγγελιών).' : 'Κουρέματα την ημέρα για να καλύπτει τον μισθό/ποσοστό του, τα αναλώσιμα και το POS. Πάνω από αυτό αρχίζει να πληρώνει ενοίκιο, μπαρίστα και πάγια.'}</p><div id="mn-barbers"></div></div>
+  </div>`;
+}
+function minCard(title, min, now, fmt, opts = {}) {
+  const ok = min == null ? false : (opts.max ? now <= min : now >= min);
+  const reach = min == null;
+  const margin = !reach && now ? (opts.max ? (min - now) / min : (now - min) / now) : null;
+  const pct = reach ? 0 : Math.max(0, Math.min(100, opts.max ? (now / (min || 1)) * 100 : ((min || 0) / (now || 1)) * 100));
+  return `<div class="card mn ${reach ? 'bad' : ok ? 'ok' : 'bad'}">
+    <span class="small">${title}</span>
+    <b class="big">${reach ? 'δεν φτάνει' : fmt(min)}</b>
+    <div class="mnbar"><div style="width:${Math.min(100, pct)}%"></div></div>
+    <span class="small">σήμερα <b>${fmt(now)}</b>${margin != null ? ` · ${ok ? 'περιθώριο' : 'λείπουν'} ${num(Math.abs(margin) * 100)}%` : ''}</span>
+    ${opts.note ? `<span class="small" style="display:block;margin-top:4px">${opts.note}</span>` : ''}
+  </div>`;
+}
+function fMinimums(R) {
+  const goal = +S.settings.goalNet || 0;
+  const g = st => compute(st).net - goal;
+  const days = S.settings.daysPerMonth;
+  const work = S.barbers.filter(b => b.mode !== 'rent');
+  const avgCpd = work.length ? work.reduce((a, b) => a + (+b.cutsPerDay || 0), 0) / work.length : 0;
+  setHTML('mn-now', `Σήμερα το καθαρό είναι <b class="${sgn(R.net)}">${eur(R.net)}/μήνα</b>${goal ? ` — στόχος ${eur(goal)}` : ''}. ` +
+    (R.net >= goal ? 'Είστε πάνω από το όριο· οι κάρτες δείχνουν πόσο περιθώριο έχετε.' : '<b class="neg">Είστε κάτω από το όριο· οι κάρτες δείχνουν τι πρέπει να αλλάξει.</b>'));
+
+  // 1. κουρέματα/ημέρα ανά κουρέα (όλοι ίδια)
+  const cpd = solveMin(x => g(withS(s => s.barbers.forEach(b => { if (b.mode !== 'rent') b.cutsPerDay = x; }))), 0, 40);
+  const cards = [];
+  cards.push(minCard('Κουρέματα/ημέρα ανά κουρέα', cpd, avgCpd, v => num1(v), { note: `${work.length} κουρείς που εισπράττει το μαγαζί` }));
+  // 2. πελάτες/μήνα
+  const rentCuts = S.barbers.filter(b => b.mode === 'rent').reduce((a, b) => a + (+b.cutsPerDay || 0) * days, 0);
+  cards.push(minCard('Πελάτες/μήνα (όλο το μαγαζί)', cpd == null ? null : cpd * days * work.length + rentCuts, R.clients, v => num(v), { note: `≈ ${cpd == null ? '—' : num((cpd * work.length * days + rentCuts) / days)} την ημέρα` }));
+  // 3. τζίρος με ΦΠΑ
+  const turnAt = cpd == null ? null : compute(withS(s => s.barbers.forEach(b => { if (b.mode !== 'rent') b.cutsPerDay = cpd; }))).grossReceipts;
+  cards.push(minCard('Τζίρος/μήνα (με ΦΠΑ)', turnAt, R.grossReceipts, v => eur(v)));
+  // 4. μέση τιμή
+  const scaleS = f => withS(s => { s.services.forEach(x => { x.price = (+x.price || 0) * f; }); s.barbers.forEach(b => { if (+b.ticket > 0) b.ticket = +b.ticket * f; }); });
+  const fMin = solveMin(f => g(scaleS(f)), 0, 5);
+  cards.push(minCard('Μέση απόδειξη κουρέματος (με ΦΠΑ)', fMin == null ? null : R.avgTicket * fMin, R.avgTicket, v => eur2(v)));
+  // 5. καφέδες
+  if (S.barista.coffeeMode === 'paid' || S.barista.coffeeMode === 'both') {
+    const cups = solveMin(x => g(withS(s => { s.barista.cupsPerDay = x; })), 0, 1000);
+    cards.push(minCard('Καφέδες που πωλούνται/ημέρα', cups, +S.barista.cupsPerDay || 0, v => num(v), { note: `στα ${eur2(S.barista.price)} ο καφές` }));
+  }
+  // 6. μέγιστο ενοίκιο
+  const ri = S.fixed.findIndex(x => /ενοίκ/i.test(x.name));
+  if (ri >= 0) {
+    const maxRent = solveMax(x => g(withS(s => { s.fixed[ri].amount = x; })), 0, 20000);
+    cards.push(minCard('Μέγιστο ενοίκιο που αντέχει', maxRent, +S.fixed[ri].amount || 0, v => eur(v), { max: true, note: `«${esc(S.fixed[ri].name)}»` }));
+  }
+  // 7. μέγιστος μισθός
+  const sal = S.barbers.filter(b => b.mode === 'salary');
+  if (sal.length) {
+    const avgSal = sal.reduce((a, b) => a + (+b.salary || 0), 0) / sal.length;
+    const maxSal = solveMax(x => g(withS(s => s.barbers.forEach(b => { if (b.mode === 'salary') b.salary = x; }))), 0, 10000);
+    cards.push(minCard('Μέγιστος μικτός μισθός κουρέα', maxSal, avgSal, v => eur(v), { max: true, note: `ίδιος για τους ${sal.length} μισθωτούς` }));
+  }
+  setHTML('mn-cards', cards.join(''));
+
+  // διαγράμματα
+  const refs = goal ? [{ y: goal, color: 'var(--accent)' }] : [];
+  const goalTxt = goal ? 'στόχος' : 'όριο';
+  const sens = (id, xs, mk, opts) => {
+    const vals = xs.map(x => compute(mk(x)).net);
+    const w = cw(id), n = xs.length, step = opts.tickEvery || (w < 600 ? 4 : 2);
+    const ticks = xs.map((_, i) => i).filter(i => i % step === 0 || i === n - 1);
+    const at = v => (v - xs[0]) / (xs[n - 1] - xs[0]) * (n - 1);
+    const minX = opts.min, nowX = opts.now;
+    setHTML(id, (goal ? legend([['var(--c1)', 'Καθαρό/μήνα'], ['var(--accent)', `στόχος ${eur(goal)}`, 'dash']]) : '') + lineChart({
+      w, n, label: opts.label, series: [{ name: 'Καθαρό/μήνα', color: 'var(--c1)', values: vals }], refs,
+      ticks, xLabel: i => opts.fmtX(xs[i]),
+      vline: nowX >= xs[0] && nowX <= xs[n - 1] ? { at: at(nowX), label: `σήμερα ${opts.fmtX(nowX)}` } : null,
+      marks: minX != null && minX > xs[0] && minX <= xs[n - 1] ? [{ i: at(minX), v: goal, label: `${goalTxt} ${opts.fmtX(minX)}` }] : [],
+      tip: i => tipHTML(opts.tipTitle(xs[i]), [['var(--c1)', 'Καθαρό/μήνα', eur(vals[i])], ['', 'Καθαρό/έτος', eur(vals[i] * 12)]])
+    }));
+  };
+  const cx = []; for (let x = 0; x <= Math.max(20, Math.ceil(avgCpd) + 4); x++) cx.push(x);
+  sens('mn-ch-cuts', cx, x => withS(s => s.barbers.forEach(b => { if (b.mode !== 'rent') b.cutsPerDay = x; })),
+    { label: 'Καθαρό ανά κουρέματα/ημέρα', min: cpd, now: avgCpd, fmtX: v => num1(v), tipTitle: x => `${x} κουρέματα/ημέρα ανά κουρέα`, tickEvery: cx.length > 22 || cw('mn-ch-cuts') < 600 ? 4 : 2 });
+  const at0 = R.avgTicket || 1, px = []; for (let x = 6; x <= 26; x++) px.push(x);
+  sens('mn-ch-price', px, x => scaleS(x / at0), { label: 'Καθαρό ανά μέση τιμή', min: fMin == null ? null : at0 * fMin, now: at0, fmtX: v => num1(v) + '€', tipTitle: x => `Μέση απόδειξη ${x} €` });
+  const sold = S.barista.coffeeMode === 'paid' || S.barista.coffeeMode === 'both';
+  $('mn-coffee-card').style.display = sold ? '' : 'none';
+  if (sold) {
+    const cf = []; for (let x = 0; x <= 100; x += 5) cf.push(x);
+    const cmin = solveMin(x => g(withS(s => { s.barista.cupsPerDay = x; })), 0, 1000);
+    sens('mn-ch-coffee', cf, x => withS(s => { s.barista.cupsPerDay = x; }), { label: 'Καθαρό ανά καφέδες/ημέρα', min: cmin, now: +S.barista.cupsPerDay || 0, fmtX: v => num(v), tipTitle: x => `${x} καφέδες/ημέρα`, tickEvery: 4 });
+  }
+
+  // ελάχιστες τιμές ανά υπηρεσία
+  setHTML('mn-prices', fMin == null ? '<p class="small neg">Ακόμα και με 5πλάσιες τιμές δεν βγαίνει — το πρόβλημα είναι τα έξοδα ή τα κουρέματα.</p>' :
+    `<table class="tbl"><tr><th>Υπηρεσία</th><th class="num">Σήμερα</th><th class="num">Τουλάχιστον</th></tr>${S.services.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${eur2(x.price)}</td><td class="num ${fMin > 1 ? 'neg' : 'pos'}">${eur2(Math.ceil(x.price * fMin * 2) / 2)}</td></tr>`).join('')}</table>
+    <p class="small">${fMin > 1 ? `Οι τιμές πρέπει να ανέβουν τουλάχιστον ${num1((fMin - 1) * 100)}%.` : `Οι τιμές θα μπορούσαν να πέσουν έως ${num1((1 - fMin) * 100)}% πριν μπει μέσα το μαγαζί.`}</p>`);
+
+  // ανά κουρέα
+  setHTML('mn-barbers', S.barbers.map((b, i) => {
+    if (b.mode === 'rent') return row(`${esc(b.name)} <span class="small">ενοικίαση θέσης</span>`, `πληρώνει ${eur(b.rent)}/μήνα`);
+    const m = solveMin(x => compute(withS(s => { s.barbers[i].cutsPerDay = x; })).barbers[i].contrib, 0, 40);
+    const now = +b.cutsPerDay || 0;
+    return row(`${esc(b.name)} <span class="small">${MODES[b.mode].label}</span>`, m == null ? '<span class="neg">δεν βγαίνει</span>' : `<b class="${now >= m ? 'pos' : 'neg'}">${num1(m)}</b> <span class="small">κουρ./ημέρα · σήμερα ${num1(now)}</span>`);
+  }).join(''));
+}
+
+/* ---------- Εστίαση: Μενού & πωλήσεις ---------- */
+function rMenu() {
+  return `
+  <h2>Μενού & πωλήσεις</h2>
+  <p class="lead">Πόσες παραγγελίες γίνονται, τι αγοράζουν και τι κοστίζει κάθε προϊόν σε υλικά (ζύμη, τυρί, αλλαντικά, λαχανικά, κουτί). Το «% πωλήσεων» λέει πόσο συχνά πουλιέται κάθε προϊόν.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Πωλήσεις</h3>
+      <div class="slider"><div class="top"><span class="small">Παραγγελίες την ημέρα</span><b data-show="sales.ordersPerDay">${S.sales.ordersPerDay}</b></div>
+        <input type="range" min="0" max="500" step="5" data-k="sales.ordersPerDay" data-t="n" value="${S.sales.ordersPerDay}"></div>
+      <div class="fields">
+        ${field('sales.ordersPerDay', 'Παραγγελίες/ημέρα', { step: 5 })}
+        ${field('sales.itemsPerOrder', 'Τεμάχια ανά παραγγελία', { step: 0.05, help: 'π.χ. 1,25 = 1 στις 4 παραγγελίες έχει 2ο προϊόν' })}
+        ${field('settings.daysPerMonth', 'Ημέρες λειτουργίας/μήνα', { step: 1, help: '30 = κάθε μέρα' })}
+        ${field('sales.openHours', 'Ώρες λειτουργίας/ημέρα', { suf: 'ώρες', step: 0.5 })}
+        ${field('settings.deliveryShare', 'Παραγγελίες μέσω πλατφόρμας', { suf: '%', step: 5, help: 'efood, Wolt, Box' })}
+        ${field('settings.deliveryFee', 'Προμήθεια πλατφόρμας', { suf: '%', step: 1, help: 'Συνήθως 15–30% της παραγγελίας' })}
+      </div>
+      <div id="mnu-sum" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h3>Μενού (τιμές με ΦΠΑ)</h3>
+      <div class="mhead"><span>Τιμή</span><span>% πωλήσεων</span><span>Κόστος υλικών</span></div>
+      ${S.menu.map((x, i) => `<div class="mitem">
+        <div class="mname">${textIn(`menu.${i}.name`)}<button class="x" data-act="delMenu" data-i="${i}" title="Διαγραφή">×</button></div>
+        <div class="mvals"><div class="inp"><input type="number" step="0.1" data-k="menu.${i}.price" data-t="n" value="${x.price}"><i>€</i></div>
+        <div class="inp"><input type="number" step="1" data-k="menu.${i}.mix" data-t="n" value="${x.mix}"><i>%</i></div>
+        <div class="inp"><input type="number" step="1" data-k="menu.${i}.costPct" data-t="n" value="${x.costPct}"><i>%</i></div></div>
+      </div>`).join('')}
+      <button class="btn sec2" style="margin-top:10px" data-act="addMenu">+ Προϊόν</button>
+      <p class="small">Κόστος υλικών = % της τιμής χωρίς ΦΠΑ, μαζί με κουτί/συσκευασία. Πίτσα συνήθως 25–35%, αναψυκτικά 40–50%.</p>
+    </div>
+  </div>
+  <div class="card sec"><div class="cathd" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Τι φέρνει κάθε προϊόν</h3>${periodSeg()}</div><div id="mnu-chart" style="margin-top:10px"></div></div>`;
+}
+function fMenu(R) {
+  const st = S.settings, vat = 1 + st.vatCafe / 100;
+  const perOrderNet = R.avgTicket / vat, gm = perOrderNet * (1 - R.cogsPct);
+  setHTML('mnu-sum', row('Μέση τιμή προϊόντος', eur2(R.avgItem)) + row('Μέση παραγγελία (με ΦΠΑ)', eur2(R.avgTicket)) +
+    row('Κόστος υλικών', `${num1(R.cogsPct * 100)}%`) + row('Μικτό κέρδος ανά παραγγελία', eur2(gm), 'sub') +
+    (R.cost.platform ? row('Προμήθειες πλατφορμών/μήνα', '−' + eur(R.cost.platform)) : '') +
+    row('Παραγγελίες/μήνα', num(R.clients)) + row('Παραγγελίες ανά ώρα λειτουργίας', num1((+S.sales.ordersPerDay || 0) / (+S.sales.openHours || 1))));
+  const pf = periodF(), pl = PERIODS[PERIOD][1];
+  const e2 = v => PERIOD === 'day' ? eur2(v * pf) : eur(v * pf), n2 = v => PERIOD === 'day' ? num1(v * pf) : num(v * pf);
+  const tot = S.menu.reduce((a, x) => a + (+x.mix || 0), 0) || 1;
+  const rows = S.menu.map(x => { const units = R.items * (+x.mix || 0) / tot, rev = units * (+x.price || 0) / vat; return { name: x.name, units, rev, gp: rev * (1 - (+x.costPct || 0) / 100) }; });
+  const mx = Math.max(1, ...rows.map(r => r.rev));
+  setHTML('mnu-chart', legend([['var(--c1)', `Έσοδα χωρίς ΦΠΑ ${pl}`, 'sq'], ['var(--c3)', `Μικτό κέρδος ${pl}`, 'sq']]) + rows.map(r => `<div class="hb" data-tip="${attr(tipHTML(esc(r.name), [['', 'Τεμάχια', n2(r.units)], ['var(--c1)', 'Έσοδα', e2(r.rev)], ['var(--c3)', 'Μικτό κέρδος', e2(r.gp)]]))}">
+    <div class="nm"><span>${esc(r.name)}</span><span class="small">${n2(r.units)} τεμ. ${pl}</span></div>
+    <div class="tr2"><div class="bar" style="width:${r.rev / mx * 75}%;background:var(--c1)"></div><span class="v">${e2(r.rev)}</span></div>
+    <div class="tr2"><div class="bar" style="width:${Math.max(0, r.gp) / mx * 75}%;background:var(--c3)"></div><span class="v">${e2(r.gp)}</span></div></div>`).join(''));
+}
+
+/* ---------- Εστίαση: Προσωπικό ---------- */
+function rStaff() {
+  return `
+  <h2>Προσωπικό</h2>
+  <p class="lead">Πιτσαδόροι, βοηθοί κουζίνας, ταμείο και διανομείς. Ο μισθός είναι μικτός· το κόστος για το μαγαζί μετράει 14 μισθούς και εργοδοτικές εισφορές. Αν δουλεύει και κάποιος εταίρος χωρίς μισθό, μην τον βάλετε εδώ.</p>
+  <div class="grid g3">
+    ${S.staff.map((p, i) => `<div class="card">
+      <div class="hd" style="display:flex;gap:8px;align-items:center">${textIn(`staff.${i}.name`, 'name')}<button class="x" data-act="delStaff" data-i="${i}" title="Αφαίρεση">×</button></div>
+      <div class="fields" style="margin-top:8px">${field(`staff.${i}.salary`, 'Μικτός μισθός', { suf: '€/μήνα', step: 10, help: 'Κατώτατος 920 €' })}${field(`staff.${i}.fte`, 'Απασχόληση', { suf: '%', step: 5, help: '100 = πλήρης (40 ώρες)' })}</div>
+      <div id="stf-${i}" style="margin-top:8px"></div>
+    </div>`).join('')}
+    <button class="card" data-act="addStaff" style="border-style:dashed;color:var(--muted);min-height:120px;font-weight:600">+ Υπάλληλος</button>
+  </div>
+  <div class="card sec"><h3>Κάλυψη ωραρίου</h3><div id="stf-cov"></div></div>`;
+}
+function fStaff(R) {
+  R.staff.forEach((p, i) => setHTML(`stf-${i}`, row('Κόστος για το μαγαζί', eur(p.cost) + '/μήνα') + row('Μικτά (μέσος όρος μήνα)', eur(p.earn)) + row('Ώρες/εβδομάδα', num(40 * (+S.staff[i].fte || 0) / 100))));
+  const staffH = S.staff.reduce((a, p) => a + 40 * (+p.fte || 0) / 100, 0);
+  const openWeekH = (+S.sales.openHours || 0) * S.settings.daysPerMonth * 12 / 52;
+  const cover = openWeekH ? staffH / openWeekH : 0;
+  setHTML('stf-cov', row('Ώρες λειτουργίας/εβδομάδα', num(openWeekH)) + row('Ώρες προσωπικού/εβδομάδα', num(staffH)) +
+    row('Άτομα στο μαγαζί κατά μέσο όρο', `<b class="${cover >= 1 ? 'pos' : 'neg'}">${num1(cover)}</b>`, 'sub') + row('Κόστος προσωπικού/μήνα', eur(R.cost.staff), 'tot') +
+    `<p class="small">${cover < 1 ? 'Δεν φτάνουν οι ώρες για να υπάρχει πάντα κάποιος στο μαγαζί — προσθέστε άτομο ή μερική απασχόληση, ή μειώστε το ωράριο.' : cover < 1.5 ? 'Υπάρχει περίπου ένα άτομο τη φορά. Στις ώρες αιχμής (βράδυ, Σαββατοκύριακο) χρειάζονται περισσότεροι.' : 'Υπάρχουν συχνά δύο άτομα μαζί — καλό για τις ώρες αιχμής.'} Υπόθεση: 40 ώρες/εβδομάδα για πλήρη απασχόληση.</p>`);
+}
+
+/* ---------- Εστίαση: Ελάχιστα ---------- */
+function fMinimumsCafe(R) {
+  const goal = +S.settings.goalNet || 0, g = st => compute(st).net - goal;
+  setHTML('mn-now', `Σήμερα το καθαρό είναι <b class="${sgn(R.net)}">${eur(R.net)}/μήνα</b>${goal ? ` — στόχος ${eur(goal)}` : ''}. ` +
+    (R.net >= goal ? 'Είστε πάνω από το όριο· οι κάρτες δείχνουν πόσο περιθώριο έχετε.' : '<b class="neg">Είστε κάτω από το όριο· οι κάρτες δείχνουν τι πρέπει να αλλάξει.</b>'));
+  const opd = +S.sales.ordersPerDay || 0;
+  const minO = solveMin(x => g(withS(s => { s.sales.ordersPerDay = x; })), 0, 3000);
+  const scaleS = f => withS(s => s.menu.forEach(x => { x.price = (+x.price || 0) * f; }));
+  const fMin = solveMin(f => g(scaleS(f)), 0, 5);
+  const cards = [
+    minCard('Παραγγελίες/ημέρα', minO, opd, v => num(v), { note: `${num1(minO == null ? 0 : minO / (+S.sales.openHours || 1))} την ώρα λειτουργίας` }),
+    minCard('Παραγγελίες/μήνα', minO == null ? null : minO * S.settings.daysPerMonth, R.clients, v => num(v)),
+    minCard('Τζίρος/μήνα (με ΦΠΑ)', minO == null ? null : compute(withS(s => { s.sales.ordersPerDay = minO; })).grossReceipts, R.grossReceipts, v => eur(v)),
+    minCard('Μέση παραγγελία (με ΦΠΑ)', fMin == null ? null : R.avgTicket * fMin, R.avgTicket, v => eur2(v))
+  ];
+  const ri = S.fixed.findIndex(x => /ενοίκ/i.test(x.name));
+  if (ri >= 0) cards.push(minCard('Μέγιστο ενοίκιο που αντέχει', solveMax(x => g(withS(s => { s.fixed[ri].amount = x; })), 0, 20000), +S.fixed[ri].amount || 0, v => eur(v), { max: true }));
+  const cogs = solveMax(x => g(withS(s => s.menu.forEach(m => { m.costPct = (+m.costPct || 0) * x; }))), 0, 5);
+  cards.push(minCard('Μέγιστο κόστος υλικών', cogs == null ? null : R.cogsPct * cogs * 100, R.cogsPct * 100, v => num1(v) + '%', { max: true, note: 'αν ακριβύνουν τυρί/αλεύρι/συσκευασίες' }));
+  setHTML('mn-cards', cards.join(''));
+  // διαγράμματα
+  const refs = goal ? [{ y: goal, color: 'var(--accent)' }] : [];
+  const sens = (id, xs, mk, opts) => {
+    const vals = xs.map(x => compute(mk(x)).net), w = cw(id), n = xs.length, step = opts.tickEvery || (w < 600 ? 4 : 2);
+    const ticks = xs.map((_, i) => i).filter(i => i % step === 0 || i === n - 1), at = v => (v - xs[0]) / (xs[n - 1] - xs[0]) * (n - 1);
+    setHTML(id, lineChart({ w, n, label: opts.label, series: [{ name: 'Καθαρό/μήνα', color: 'var(--c1)', values: vals }], refs, ticks, xLabel: i => opts.fmtX(xs[i]),
+      vline: opts.now >= xs[0] && opts.now <= xs[n - 1] ? { at: at(opts.now), label: `σήμερα ${opts.fmtX(opts.now)}` } : null,
+      marks: opts.min != null && opts.min > xs[0] && opts.min <= xs[n - 1] ? [{ i: at(opts.min), v: goal, label: `όριο ${opts.fmtX(opts.min)}` }] : [],
+      tip: i => tipHTML(opts.tipTitle(xs[i]), [['var(--c1)', 'Καθαρό/μήνα', eur(vals[i])], ['', 'Καθαρό/έτος', eur(vals[i] * 12)]]) }));
+  };
+  const top = Math.max(300, Math.ceil(opd * 1.6 / 20) * 20), ox = []; for (let x = 0; x <= top; x += top / 20) ox.push(Math.round(x));
+  sens('mn-ch-cuts', ox, x => withS(s => { s.sales.ordersPerDay = x; }), { label: 'Καθαρό ανά παραγγελίες/ημέρα', min: minO, now: opd, fmtX: v => num(v), tipTitle: x => `${x} παραγγελίες/ημέρα` });
+  const at0 = R.avgTicket || 1, px = []; for (let x = 1; x <= 8; x += 0.5) px.push(x);
+  sens('mn-ch-price', px, x => scaleS(x / at0), { label: 'Καθαρό ανά μέση παραγγελία', min: fMin == null ? null : at0 * fMin, now: at0, fmtX: v => num1(v) + '€', tipTitle: x => `Μέση παραγγελία ${num1(x)} €` });
+  $('mn-coffee-card').style.display = 'none';
+  setHTML('mn-prices', fMin == null ? '<p class="small neg">Ακόμα και με 5πλάσιες τιμές δεν βγαίνει.</p>' :
+    `<table class="tbl"><tr><th>Προϊόν</th><th class="num">Σήμερα</th><th class="num">Τουλάχιστον</th></tr>${S.menu.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${eur2(x.price)}</td><td class="num ${fMin > 1 ? 'neg' : 'pos'}">${eur2(Math.ceil(x.price * fMin * 10) / 10)}</td></tr>`).join('')}</table>
+    <p class="small">${fMin > 1 ? `Οι τιμές πρέπει να ανέβουν τουλάχιστον ${num1((fMin - 1) * 100)}%.` : `Οι τιμές θα μπορούσαν να πέσουν έως ${num1((1 - fMin) * 100)}% πριν μπει μέσα το μαγαζί.`}</p>`);
+  setHTML('mn-barbers', R.staff.map(p => row(esc(p.name), `κοστίζει ${eur(p.cost)}/μήνα · ≈ ${num(p.cost / Math.max(0.01, (R.avgTicket / (1 + S.settings.vatCafe / 100)) * (1 - R.cogsPct)) / S.settings.daysPerMonth)} παραγγελίες/ημέρα για να βγει`)).join(''));
+}
+
+/* ---------- Barbers ---------- */
+function rBarbers() {
+  return `
+  <h2>Κουρείς & τιμοκατάλογος</h2>
+  <p class="lead">Κάθε κουρέας μπορεί να έχει διαφορετικό μοντέλο συνεργασίας. Η «μέση απόδειξη» βγαίνει από τον τιμοκατάλογο και το μείγμα υπηρεσιών· βάλε δική του τιμή μόνο αν κάποιος χρεώνει διαφορετικά.</p>
+  <div class="card">
+    <h3>Τιμοκατάλογος (με ΦΠΑ)</h3>
+    <div class="scroll"><table class="tbl"><tr><th>Υπηρεσία</th><th class="num">Τιμή</th><th class="num">% πελατών</th><th></th></tr>
+    ${S.services.map((x, i) => `<tr><td>${textIn(`services.${i}.name`)}</td>
+      <td><div class="inp"><input type="number" step="0.5" data-k="services.${i}.price" data-t="n" value="${x.price}"><i>€</i></div></td>
+      <td><div class="inp"><input type="number" step="1" data-k="services.${i}.mix" data-t="n" value="${x.mix}"><i>%</i></div></td>
+      <td><button class="x" data-act="delService" data-i="${i}" title="Διαγραφή">×</button></td></tr>`).join('')}
+    </table></div>
+    <div class="btns" style="margin-top:10px;justify-content:space-between;align-items:center"><button class="btn sec2" data-act="addService">+ Υπηρεσία</button><span id="bb-ticket"></span></div>
+  </div>
+  <div class="grid g3 sec" id="bb-cards">
+    ${S.barbers.map((b, i) => barberCard(b, i)).join('')}
+    <button class="card" data-act="addBarber" style="border-style:dashed;color:var(--muted);min-height:120px;font-weight:600">+ Προσθήκη κουρέα</button>
+  </div>
+  <div class="card sec"><div class="cathd" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Τι φέρνει ο καθένας</h3>${periodSeg()}</div><div id="bb-chart" style="margin-top:10px"></div></div>
+  <div class="card sec"><div class="cathd" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Σύνοψη ανά κουρέα</h3>${periodSeg()}</div><div class="scroll" id="bb-sum" style="margin-top:10px"></div></div>`;
+}
+const OT_OPEN = new Set();
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.ot')) { if (d.open) OT_OPEN.add(+d.dataset.i); else OT_OPEN.delete(+d.dataset.i); } }, true);
+/* φίλτρο περιόδου για «Τι φέρνει ο καθένας» */
+const PERIODS = { day: ['Ημέρα', 'την ημέρα'], week: ['Εβδομάδα', 'την εβδομάδα'], month: ['Μήνας', 'τον μήνα'], year: ['Έτος', 'τον χρόνο'] };
+let PERIOD = PERIODS[ls.get('pizza.period')] ? ls.get('pizza.period') : 'month';
+const periodF = () => ({ day: 1 / S.settings.daysPerMonth, week: 12 / 52, month: 1, year: 12 })[PERIOD];
+const periodSeg = () => `<div class="seg">${Object.entries(PERIODS).map(([k, [l]]) => `<button class="${k === PERIOD ? 'on' : ''}" data-act="period" data-p="${k}">${l}</button>`).join('')}</div>`;
+function barberCard(b, i) {
+  const p = `barbers.${i}`;
+  let f = '';
+  if (b.mode === 'salary') f = field(`${p}.salary`, 'Μικτός μισθός', { suf: '€/μήνα', step: 10, help: 'Κατώτατος: 920 €' }) + field(`${p}.bonusPct`, 'Bonus επί τζίρου', { suf: '%', step: 1, help: 'Προαιρετικό κίνητρο' });
+  else if (b.mode === 'commission') f = field(`${p}.barberPct`, 'Ποσοστό κουρέα', { suf: '%', step: 1, help: 'Επί του καθαρού (χωρίς ΦΠΑ)' });
+  else if (b.mode === 'rent') f = field(`${p}.rent`, 'Ενοίκιο θέσης', { suf: '€/μήνα', step: 10 });
+  else if (b.mode === 'partner') f = field(`${p}.turnPct`, 'Ποσοστό επί του τζίρου', { suf: '%', step: 0.5, help: 'Χωρίς ΦΠΑ · 0 = μόνο μερίδιο κερδών' }) +
+    `<label class="f"><span>Τζίρος από</span>${select(`${p}.turnBase`, [['shop', 'Όλο το μαγαζί'], ['own', 'Μόνο τα δικά του κουρέματα']])}</label>`;
+  return `<div class="card bc">
+    <div class="hd">${textIn(`${p}.name`, 'name')}<button class="x" data-act="delBarber" data-i="${i}" title="Αφαίρεση">×</button></div>
+    ${select(`${p}.mode`, Object.entries(MODES).map(([k, m]) => [k, m.label]))}
+    <p class="small" style="margin:6px 0 4px">${MODES[b.mode].help}</p>
+    <div class="slider"><div class="top"><span class="small">Κουρέματα / ημέρα</span><b data-show="${p}.cutsPerDay">${b.cutsPerDay}</b></div>
+      <input type="range" min="0" max="24" step="1" data-k="${p}.cutsPerDay" data-t="n" value="${b.cutsPerDay}"></div>
+    <div class="fields">${f}${field(`${p}.ticket`, 'Δική του μέση τιμή', { suf: '€', step: 0.5, help: '0 = από τιμοκατάλογο' })}</div>
+    <details class="ot" data-i="${i}"${otMonthly(b, S.settings) > 0 || OT_OPEN.has(i) ? ' open' : ''}><summary>Υπερωρίες${otMonthly(b, S.settings) > 0 ? ` · ${num1(otMonthly(b, S.settings))} ώρες/μήνα` : ''}</summary>
+      <div class="fields" style="margin-top:8px">
+        <label class="f"><span>Μετράω τις ώρες</span>${select(`${p}.otUnit`, [['month', 'ανά μήνα'], ['day', 'ανά ημέρα']])}</label>
+        ${b.otUnit === 'day'
+          ? field(`${p}.otHoursDay`, 'Ώρες υπερωρίας', { suf: 'ώρες/ημέρα', step: 0.5, min: 0 }) + field(`${p}.otDays`, 'Ημέρες με υπερωρία', { suf: 'ημέρες/μήνα', step: 1, min: 0, help: `0 = όλες οι εργάσιμες (${num(S.settings.daysPerMonth)}) · σύνολο <b id="otm-${i}">${num1(otMonthly(b, S.settings))}</b> ώρες/μήνα` })
+          : field(`${p}.otHours`, 'Ώρες υπερωρίας', { suf: 'ώρες/μήνα', step: 1, min: 0 })}
+        ${field(`${p}.otCutsPerHour`, 'Κουρέματα ανά ώρα', { suf: 'κουρ./ώρα', step: 0.5, min: 0 })}
+        ${b.mode === 'salary' ? field(`${p}.otRate`, 'Κόστος ώρας (μικτά)', { suf: '€/ώρα', step: 0.5, min: 0, help: `0 = αυτόματα: ${eur2(otAutoRate(b, S.settings))}/ώρα (ωρομίσθιο +${num(S.settings.overtimePremium)}%)` }) : ''}
+      </div>
+      <p class="small" style="margin:6px 0 0">${b.mode === 'salary' ? 'Ο μισθωτός πληρώνεται κάθε ώρα υπερωρίας με προσαύξηση, συν εργοδοτικές εισφορές. Οι υπερωρίες δηλώνονται εκ των προτέρων στο ΕΡΓΑΝΗ.' : b.mode === 'commission' ? 'Με ποσοστό δεν υπάρχει κόστος ώρας· παίρνει το ποσοστό του και από τα επιπλέον κουρέματα.' : b.mode === 'rent' ? 'Τα επιπλέον κουρέματα είναι δικά του· στο μαγαζί φέρνουν μόνο κόσμο για καφέ.' : 'Χωρίς κόστος ώρας· τα επιπλέον κουρέματα πάνε στο μαγαζί.'}</p>
+    </details>
+    <div class="res" id="bres-${i}"></div>
+  </div>`;
+}
+/* «Τι φέρνει ο καθένας»: μπάρες ανά εργαζόμενο (κουρείς και, προαιρετικά, μπαρίστα) για την επιλεγμένη περίοδο */
+function workersChart(R, withBarista) {
+  const pf = periodF(), pl = PERIODS[PERIOD][1];
+  const e2 = v => PERIOD === 'day' ? eur2(v * pf) : eur(v * pf), n2 = v => PERIOD === 'day' ? num1(v * pf) : num(v * pf);
+  const rows = R.barbers.map(b => ({
+    name: esc(b.name), label: MODES[b.mode].label, sub: `${n2(b.cuts)} πελάτες ${pl} · τζίρος ${e2(b.gross)}`,
+    contrib: b.contrib, earn: Math.max(0, b.barberEarn), noEarn: b.mode === 'partner' && !b.partnerFee, total: b.net,
+    tip: [['', 'Πελάτες', n2(b.cuts)], ['', 'Τζίρος με ΦΠΑ', e2(b.gross)]]
+  }));
+  const ba = S.barista;
+  if (withBarista && ba.enabled) {
+    const earn = (+ba.salary || 0) * S.settings.salaryMonths / 12 * (+ba.fte || 0) / 100;
+    const res = R.rev.coffee - R.cost.coffee - R.cost.barista;
+    rows.push({ name: 'Μπαρίστα', label: 'Μισθωτός', sub: `${n2(R.cups)} καφέδες ${pl}${R.paidCups ? ` · ${n2(R.paidCups)} πωλούνται` : ''}`,
+      contrib: res, earn, noEarn: false, total: R.rev.coffee, tip: [['', 'Καφέδες', n2(R.cups)], ['', 'Έσοδα καφέ', e2(R.rev.coffee)]] });
+  }
+  const mx = Math.max(1, ...rows.flatMap(r => [Math.abs(r.contrib), r.earn, r.total]));
+  const bar = (v, w, color, txt) => `<div class="tr2"><div class="bar" style="width:${Math.abs(v) / w * 75}%;background:${color}"></div><span class="v">${txt}</span></div>`;
+  const block = (r, w, cls = '') => `<div class="hb ${cls}" data-tip="${attr(tipHTML(`${r.name} · ${r.label} · ${pl}`, [...r.tip, ['var(--c1)', 'Μένει στο μαγαζί', e2(r.contrib)], ['var(--c2)', 'Παίρνει ο ίδιος', r.noEarn ? '—' : e2(r.earn)], ['var(--c8)', 'Σύνολο που φέρνει', e2(r.total)]]))}">
+    <div class="nm"><span>${cls ? `<b>${r.name}</b>` : r.name} ${r.label ? `<span class="mode">${r.label}</span>` : ''}</span><span class="small">${r.sub}</span></div>
+    ${bar(r.contrib, w, r.contrib >= 0 ? 'var(--c1)' : 'var(--neg)', e2(r.contrib))}
+    ${bar(r.earn, w, 'var(--c2)', r.noEarn ? 'εταίρος' : e2(r.earn))}
+    ${bar(r.total, w, 'var(--c8)', 'σύνολο ' + e2(r.total))}</div>`;
+  const T = rows.reduce((a, r) => ({ contrib: a.contrib + r.contrib, earn: a.earn + r.earn, total: a.total + r.total }), { contrib: 0, earn: 0, total: 0 });
+  const all = { name: 'Όλοι μαζί', label: '', sub: `${rows.length} εργαζόμενοι · ${n2(R.clients)} πελάτες ${pl}`, contrib: T.contrib, earn: T.earn, noEarn: false, total: T.total, tip: [] };
+  return legend([['var(--c1)', `Μένει στο μαγαζί ${pl}`, 'sq'], ['var(--c2)', `Παίρνει ο ίδιος ${pl}`, 'sq'], ['var(--c8)', 'Σύνολο που φέρνει (χωρίς ΦΠΑ)', 'sq']]) +
+    rows.map(r => block(r, mx)).join('') + block(all, Math.max(1, Math.abs(T.contrib), T.earn, T.total), 'hball') +
+    (withBarista && ba.enabled ? '<p class="small">Για τον μπαρίστα, «μένει στο μαγαζί» είναι το αποτέλεσμα του καφέ: έσοδα πωλήσεων μείον πρώτη ύλη (και για τους κερασμένους) μείον το κόστος του.</p>' : '');
+}
+function fBarbers(R) {
+  setHTML('bb-ticket', `Μέση απόδειξη: <b>${eur2(R.avgTicket)}</b>`);
+  S.barbers.forEach((b, i) => { const e = $(`otm-${i}`); if (e) e.textContent = num1(otMonthly(b, S.settings)); });
+  R.barbers.forEach((b, i) => setHTML(`bres-${i}`, `
+    <div><span>Πελάτες/μήνα</span><b>${num(b.cuts)}</b></div>
+    <div><span>Τζίρος (με ΦΠΑ)</span><b>${eur(b.gross)}</b></div>
+    <div><span>Μένει στο μαγαζί</span><b class="${sgn(b.contrib)}">${eur(b.contrib)}</b></div>
+    <div><span>Παίρνει ο ίδιος</span><b>${b.mode === 'partner' && !b.partnerFee ? '—' : eur(b.barberEarn)}</b></div>
+    ${b.otCuts > 0 ? `<div style="grid-column:1/-1"><span>Υπερωρίες: ${num1(b.otHours)} ώρες → +${num(b.otCuts)} πελάτες${b.otPay ? ` · κόστος ${eur(b.otPay * (1 + S.settings.employerRate / 100))} με εισφορές` : ''}</span><b class="${sgn(b.otGain)}">${b.otGain >= 0 ? 'μένουν' : 'χάνονται'} ${eur(Math.abs(b.otGain))}/μήνα</b> <span>προ φόρου</span></div>` : ''}
+    <div style="grid-column:1/-1"><span>${esc(b.barberNote)}</span></div>`));
+  const pf = periodF(), pl = PERIODS[PERIOD][1];
+  const e2 = v => PERIOD === 'day' ? eur2(v * pf) : eur(v * pf), n2 = v => PERIOD === 'day' ? num1(v * pf) : num(v * pf);
+  setHTML('bb-chart', workersChart(R, false));
+  const t = R.barbers.reduce((a, b) => ({ cuts: a.cuts + b.cuts, gross: a.gross + b.gross, cost: a.cost + b.staff + b.consum + b.card + (b.partnerFee || 0), contrib: a.contrib + b.contrib }), { cuts: 0, gross: 0, cost: 0, contrib: 0 });
+  setHTML('bb-sum', `<table class="tbl"><tr><th>Κουρέας</th><th>Μοντέλο</th><th class="num">Πελάτες</th><th class="num">Τζίρος με ΦΠΑ</th><th class="num">Κόστος για μαγαζί</th><th class="num">Μένει στο μαγαζί</th></tr>
+    ${R.barbers.map(b => `<tr><td>${esc(b.name)}</td><td>${MODES[b.mode].label}</td><td class="num">${n2(b.cuts)}</td><td class="num">${e2(b.gross)}</td><td class="num">${e2(b.staff + b.consum + b.card + (b.partnerFee || 0))}</td><td class="num ${sgn(b.contrib)}">${e2(b.contrib)}</td></tr>`).join('')}
+    <tr style="font-weight:700"><td>Σύνολο ${pl}</td><td></td><td class="num">${n2(t.cuts)}</td><td class="num">${e2(t.gross)}</td><td class="num">${e2(t.cost)}</td><td class="num ${sgn(t.contrib)}">${e2(t.contrib)}</td></tr></table>
+    ${PERIOD === 'day' ? `<p class="small">Ανά εργάσιμη ημέρα (${num(S.settings.daysPerMonth)} τον μήνα).</p>` : PERIOD === 'week' ? '<p class="small">Μέσος όρος εβδομάδας (μήνας × 12 ÷ 52).</p>' : PERIOD === 'year' ? '<p class="small">Πλήρης λειτουργία × 12, χωρίς αυξήσεις και σταδιακή εκκίνηση.</p>' : ''}
+    <p class="small">«Μένει στο μαγαζί» = ό,τι φέρνει ο κουρέας μείον μισθό/ποσοστό, αναλώσιμα και προμήθεια κάρτας. Από αυτό πληρώνονται ενοίκιο, μπαρίστα και πάγια.</p>`);
+}
+
+/* ---------- Coffee ---------- */
+function rCoffee() {
+  const b = S.barista;
+  return `
+  <h2>Μπαρίστα, καφές & προϊόντα</h2>
+  <p class="lead">Ο καφές μπορεί να πουλιέται, να κερνιέται στους πελάτες του κουρείου, ή και τα δύο. Η πώληση καφέ θέλει επιπλέον γνωστοποίηση ως κατάστημα υγειονομικού ενδιαφέροντος· ο κερασμένος είναι απλούστερος.</p>
+  <div class="card" style="margin-bottom:14px"><div class="cathd" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Τι φέρνει ο καφές</h3>${periodSeg()}</div><div id="cf-chart" style="margin-top:10px"></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Μπαρίστα</h3>
+      ${check('barista.enabled', 'Έχουμε μπαρίστα', true)}
+      ${b.enabled ? `<div class="fields" style="margin-top:10px">${field('barista.salary', 'Μικτός μισθός', { suf: '€/μήνα', step: 10, help: 'Κατώτατος 920 € (από 1/4/2026)' })}${field('barista.fte', 'Απασχόληση', { suf: '%', step: 5, help: '100 = πλήρης, 50 = μερική' })}</div>` : ''}
+      <div id="cf-barista"></div>
+    </div>
+    <div class="card">
+      <h3>Καφές</h3>
+      ${select('barista.coffeeMode', [['both', 'Πωλείται + κερασμένος στους πελάτες'], ['free', 'Μόνο κερασμένος στους πελάτες'], ['paid', 'Μόνο πωλείται'], ['none', 'Χωρίς καφέ']])}
+      <div class="fields" style="margin-top:10px">
+        ${b.coffeeMode === 'free' || b.coffeeMode === 'both' ? `<div style="grid-column:1/-1">${check('barista.freeAll', 'Δωρεάν καφές σε όλους όσοι κουρεύονται', true)}</div>` + (b.freeAll ? '' : field('barista.takeRate', 'Πελάτες κουρείου που παίρνουν δωρεάν καφέ', { suf: '%', step: 5 })) : ''}
+        ${b.coffeeMode === 'paid' || b.coffeeMode === 'both' ? field('barista.price', 'Τιμή πώλησης (με ΦΠΑ)', { suf: '€', step: 0.1 }) + field('barista.cupsPerDay', 'Καφέδες που πωλούνται / ημέρα', { suf: 'τεμ.', step: 1, help: b.coffeeMode === 'both' ? 'Εκτός από τους κερασμένους' : '' }) : ''}
+        ${b.coffeeMode !== 'none' ? field('barista.costPerCup', 'Κόστος ανά καφέ', { suf: '€', step: 0.05, help: 'Καφές, γάλα, ποτήρι, ζάχαρη' }) : ''}
+      </div>
+      <div id="cf-coffee"></div>
+    </div>
+    <div class="card">
+      <h3>Πωλήσεις προϊόντων</h3>
+      <div class="fields">${field('retail.sales', 'Πωλήσεις/μήνα (με ΦΠΑ)', { suf: '€', step: 50 })}${field('retail.margin', 'Περιθώριο κέρδους', { suf: '%', step: 1 })}</div>
+      <div id="cf-retail"></div>
+    </div>
+  </div>`;
+}
+function hbars(rows, mx) {
+  return rows.map(([label, v, color, txt]) => `<div class="tr2" title="${attr(label)}"><span class="hl">${label}</span><div class="bar" style="width:${Math.min(100, Math.abs(v) / (mx || 1) * 62)}%;background:${color}"></div><span class="v">${txt}</span></div>`).join('');
+}
+function fCoffee(R) {
+  {
+    const pf = periodF(), pl = PERIODS[PERIOD][1];
+    const e2 = v => PERIOD === 'day' ? eur2(v * pf) : eur(v * pf), n2 = v => PERIOD === 'day' ? num1(v * pf) : num(v * pf);
+    const res = R.rev.coffee - R.cost.coffee - R.cost.barista;
+    const rows = [
+      ['Έσοδα πωλήσεων', R.rev.coffee, 'var(--c1)', e2(R.rev.coffee)],
+      ['Πρώτη ύλη', R.cost.coffee, 'var(--c2)', '−' + e2(R.cost.coffee)],
+      ['Μπαρίστα', R.cost.barista, 'var(--c7)', '−' + e2(R.cost.barista)],
+      ['Αποτέλεσμα', res, res >= 0 ? 'var(--pos)' : 'var(--neg)', `<b class="${sgn(res)}">${e2(res)}</b>`]
+    ];
+    const mx = Math.max(1, ...rows.map(r => Math.abs(r[1])));
+    setHTML('cf-chart', `<div class="hb"><div class="nm"><span>Καφέδες ${pl}</span><span class="small">${n2(R.paidCups || 0)} πωλούνται · ${n2(R.freeCups || 0)} κερασμένοι · σύνολο ${n2(R.cups)}</span></div>${hbars(rows, mx)}</div>` +
+      (R.clients ? `<p class="small">Ανά πελάτη κουρείου ο καφές ${res >= 0 ? 'φέρνει' : 'κοστίζει'} ${eur2(Math.abs(res) / R.clients)}.${PERIOD === 'day' ? ` Ανά εργάσιμη ημέρα (${num(S.settings.daysPerMonth)} τον μήνα).` : ''}</p>` : ''));
+  }
+  const b = S.barista;
+  setHTML('cf-barista', b.enabled ? `<div class="note">Κόστος για το μαγαζί: <b>${eur(R.cost.barista)}/μήνα</b> (μισθός × ${S.settings.salaryMonths}/12 + εισφορές ${num1(S.settings.employerRate)}%).</div>` : '');
+  let h = '';
+  if (b.coffeeMode === 'both') {
+    const p = R.rev.coffee - R.cost.coffee - R.cost.barista, unit = b.price / (1 + S.settings.vatCoffee / 100) - b.costPerCup;
+    h = `${row('Κερασμένοι καφέδες/μήνα', num(R.freeCups))}${row('Καφέδες που πωλούνται/μήνα', num(R.paidCups))}${row('Έσοδα πωλήσεων (χωρίς ΦΠΑ)', eur(R.rev.coffee))}${row('Πρώτη ύλη (όλοι οι καφέδες)', '−' + eur(R.cost.coffee))}${row('Μπαρίστα', '−' + eur(R.cost.barista))}${row('Αποτέλεσμα καφέ', `<span class="${sgn(p)}">${eur(p)}</span>`, 'tot')}` +
+      (unit > 0 ? row('Πωλήσεις/ημέρα για να καλυφθεί καφές + μπαρίστα', num((R.cost.barista + R.freeCups * b.costPerCup) / unit / S.settings.daysPerMonth)) : '');
+  } else if (b.coffeeMode === 'free') h = `${row('Καφέδες/μήνα', num(R.cups))}${row('Κόστος πρώτης ύλης', '−' + eur(R.cost.coffee))}${row('Καφές + μπαρίστα συνολικά', '−' + eur(R.cost.coffee + R.cost.barista), 'tot')}${row('Ανά πελάτη', eur2((R.cost.coffee + R.cost.barista) / (R.clients || 1)))}`;
+  else if (b.coffeeMode === 'paid') { const p = R.rev.coffee - R.cost.coffee - R.cost.barista; h = `${row('Καφέδες/μήνα', num(R.cups))}${row('Έσοδα (χωρίς ΦΠΑ)', eur(R.rev.coffee))}${row('Πρώτη ύλη', '−' + eur(R.cost.coffee))}${row('Μπαρίστα', '−' + eur(R.cost.barista))}${row('Αποτέλεσμα καφέ', `<span class="${sgn(p)}">${eur(p)}</span>`, 'tot')}${row('Καφέδες/ημέρα για να καλυφθεί ο μπαρίστα', num(R.cost.barista / Math.max(0.01, (b.price / (1 + S.settings.vatCoffee / 100) - b.costPerCup)) / S.settings.daysPerMonth))}`; }
+  setHTML('cf-coffee', h ? `<div style="margin-top:10px">${h}</div>` : '');
+  setHTML('cf-retail', `<div style="margin-top:10px">${row('Έσοδα χωρίς ΦΠΑ', eur(R.rev.retail))}${row('Κόστος προϊόντων', '−' + eur(R.cost.retail))}${row('Μικτό κέρδος', eur(R.rev.retail - R.cost.retail), 'tot')}</div>`);
+}
+
+/* ---------- Capex ---------- */
+function rCapex() {
+  const cats = [...new Set(S.capex.map(x => x.cat))];
+  return `
+  <h2>Έξοδα για να ανοίξει το μαγαζί</h2>
+  <p class="lead">Αρχικές εκτιμήσεις, χωρίς ΦΠΑ όπου μπορεί να συμψηφιστεί. Ξετίκαρε ό,τι δεν χρειάζεται, άλλαξε ποσά με τις προσφορές που θα πάρετε. Αν αγοράσετε υπάρχουσα πιτσαρία, πρόσθεσε την τιμή αγοράς ως έξοδο.</p>
+  <div class="kgrid" id="cx-kpis"></div>
+  <div class="grid g2">
+    ${cats.map((cat, ci) => `<div class="card">
+      <div class="cathd"><b>${esc(cat)}</b><span id="cx-cat-${ci}"></span></div>
+      ${S.capex.map((x, i) => x.cat !== cat ? '' : `<div class="cap-item capx ${x.on ? '' : 'off'}">
+        <input type="checkbox" data-k="capex.${i}.on" data-t="b" data-rr${x.on ? ' checked' : ''} style="accent-color:var(--accent)">
+        ${textIn(`capex.${i}.name`)}
+        <b class="cxt" id="cxa-${i}">${eur(x.amount)}</b>
+        <button class="x" data-act="delCapex" data-i="${i}" title="Διαγραφή">×</button>
+        <div class="qu"><div class="inp q"><input type="number" inputmode="numeric" step="1" min="0" data-k="capex.${i}.qty" data-t="n" value="${x.qty}"><i>τεμ.</i></div><span class="mut">×</span><div class="inp u"><input type="number" inputmode="decimal" step="10" min="0" data-k="capex.${i}.unit" data-t="n" value="${x.unit}"><i>€/τεμ.</i></div></div>
+        ${x.note ? `<div class="nt">${esc(x.note)}</div>` : ''}
+      </div>`).join('')}
+      <button class="btn sec2" style="margin-top:10px" data-act="addCapex" data-cat="${esc(cat)}">+ Έξοδο</button>
+    </div>`).join('')}
+    <div class="card"><h3>Κατανομή εξόδων έναρξης</h3><div id="cx-donut"></div></div>
+    <div class="card">
+      <h3>Χρηματοδότηση</h3>
+      <p class="small" style="margin-top:-6px">Προαιρετικά: δάνειο που μειώνει τα χρήματα που βάζουν οι εταίροι, και επιδότηση (π.χ. ΕΣΠΑ) που μπαίνει αργότερα. Οι τόκοι εκπίπτουν από τον φόρο.</p>
+      <div class="fields">${field('finance.loan', 'Ποσό δανείου', { suf: '€', step: 1000 })}${field('finance.rate', 'Επιτόκιο', { suf: '%/έτος', step: 0.25 })}${field('finance.years', 'Διάρκεια', { suf: 'έτη', step: 1 })}</div>
+      <div class="grantbox">
+        ${check('finance.grantOn', '<b>Επιδότηση</b> (ΕΣΠΑ, ΔΥΠΑ, νέοι επιχειρηματίες κ.λπ.)', true)}
+        ${S.finance.grantOn ? `<div class="fields" style="margin-top:8px">${field('finance.grant', 'Ποσό επιδότησης', { suf: '€', step: 1000 })}${field('finance.grantMonth', 'Μήνας είσπραξης', { step: 1, help: 'από την έναρξη' })}</div>
+        <div style="margin-top:8px">${check('finance.grantNonRepay', 'Δεν επιστρέφεται στο κράτος (μη επιστρεπτέα)', true)}</div>
+        ${S.finance.grantNonRepay === false ? `<div class="fields" style="margin-top:8px">${field('finance.grantGrace', 'Περίοδος χάριτος', { suf: 'μήνες', step: 1, help: 'πριν αρχίσει η επιστροφή' })}${field('finance.grantRepayYears', 'Επιστροφή σε', { suf: 'έτη', step: 1, help: 'ίσες μηνιαίες δόσεις, χωρίς τόκο' })}</div>` : ''}` : ''}
+      </div>
+      <div id="cx-fin" style="margin-top:10px"></div>
+    </div>
+    <div class="card flat">
+      <h3>Σύνολο</h3>
+      <div id="cx-tot"></div>
+      <div class="fields" style="margin-top:10px">${field('settings.contingencyPct', 'Απρόβλεπτα', { suf: '%', step: 1 })}${field('settings.reserveMonths', 'Αποθεματικό κίνησης', { suf: 'μήνες', step: 0.5, help: 'Πάγια + μισθοδοσία' })}</div>
+    </div>
+  </div>`;
+}
+function fCapex(R) {
+  const C = capexTotals(S, R), lp = loanPlan(S.finance);
+  Object.values(C.cats).forEach((v, ci) => setHTML(`cx-cat-${ci}`, `<b>${eur(v)}</b>`));
+  setHTML('cx-kpis', [['Έξοδα έναρξης', eur(C.items)], ['+ Απρόβλεπτα', eur(C.contingency)], ['+ Αποθεματικό', eur(C.reserve)], ...(C.loan ? [['− Δάνειο', eur(C.loan)]] : []), ...(C.grant ? [['− Επιδότηση', eur(C.grant)]] : []), ['Κεφάλαιο εταίρων', `<span style="color:var(--accent)">${eur(C.net)}</span>`]]
+    .map(([l, v]) => `<div class="card kpi"><span>${l}</span><b>${v}</b></div>`).join(''));
+  setHTML('cx-tot', Object.entries(C.cats).map(([k, v]) => row(esc(k), eur(v))).join('') +
+    row('Σύνολο εξόδων', eur(C.items), 'sub') + row(`Απρόβλεπτα ${S.settings.contingencyPct}%`, eur(C.contingency)) +
+    row(`Αποθεματικό ${num1(S.settings.reserveMonths)} μηνών`, eur(C.reserve)) + row('Σύνολο που χρειάζεται', eur(C.total), 'sub') +
+    (C.loan ? row('− Δάνειο', eur(C.loan)) : '') + (C.grant ? row(`− Επιδότηση${S.finance.grantNonRepay === false ? ' (επιστρεπτέα)' : ''}`, eur(C.grant)) : '') +
+    row('Βάζουν οι εταίροι', eur(C.net), 'tot') +
+    (C.grant && (+S.finance.grantMonth || 1) > 1 ? `<p class="small">Η επιδότηση μπαίνει τον ${num(S.finance.grantMonth)}ο μήνα· μέχρι τότε χρειάζεται προσωρινά ${eur(C.total - C.loan)} (γέφυρα).</p>` : ''));
+  const cats = Object.entries(C.cats).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const top = cats.slice(0, 7).map(([k, v], i) => ({ name: k, value: v, color: SER[i] }));
+  const rest = cats.slice(7).reduce((a, [, v]) => a + v, 0);
+  if (rest > 0) top.push({ name: 'Λοιπά', value: rest, color: SER[7] });
+  setHTML('cx-donut', donutBlock(top, { big: eur(C.items), small: 'χωρίς απρόβλεπτα' }));
+  const F = S.finance, gOn = !!F.grantOn && +F.grant > 0;
+  const gN = Math.max(1, Math.round((+F.grantRepayYears || 0) * 12));
+  setHTML('cx-fin', (lp.L ? row('Μηνιαία δόση δανείου', eur(lp.pay)) + row('Σύνολο τόκων', eur(lp.pay * lp.N - lp.L)) + row('Δόση ως % του καθαρού κέρδους', R.net > 0 ? num(lp.pay / R.net * 100) + '%' : '—') : '<p class="small">Χωρίς δάνειο.</p>') +
+    (gOn ? row(`Επιδότηση τον ${num(F.grantMonth)}ο μήνα`, '+' + eur(F.grant)) + (F.grantNonRepay === false
+      ? row(`Επιστροφή: ${num(gN)} δόσεις από τον ${num((+F.grantMonth || 1) + (+F.grantGrace || 0) + 1)}ο μήνα`, '−' + eur(F.grant / gN) + '/μήνα')
+      : row('Επιστροφή στο κράτος', '<span class="pos">καμία</span>')) : ''));
+}
+
+/* ---------- Fixed ---------- */
+function rFixed() {
+  return `
+  <h2>Μηνιαία έξοδα</h2>
+  <p class="lead">Πάγια που πληρώνονται κάθε μήνα όσοι πελάτες κι αν έρθουν. Μισθοί και αναλώσιμα υπολογίζονται αυτόματα από τις άλλες καρτέλες.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Πάγια</h3>
+      ${S.fixed.map((x, i) => `<div class="cap-item" style="grid-template-columns:1fr 120px 28px">
+        ${textIn(`fixed.${i}.name`)}
+        <div class="inp"><input type="number" step="10" data-k="fixed.${i}.amount" data-t="n" value="${x.amount}"><i>€</i></div>
+        <button class="x" data-act="delFixed" data-i="${i}" title="Διαγραφή">×</button>
+        ${x.note ? `<div class="nt" style="grid-column:1/3">${esc(x.note)}</div>` : ''}
+      </div>`).join('')}
+      <button class="btn sec2" style="margin-top:10px" data-act="addFixed">+ Έξοδο</button>
+    </div>
+    <div class="card flat"><h3>Όλα τα μηνιαία έξοδα</h3><div id="fx-all"></div></div>
+  </div>`;
+}
+function fFixed(R) {
+  const c = R.cost;
+  const items = [['Μισθοί & αμοιβές κουρέων', c.staff], ['Πάγια', c.fixed], ['Μπαρίστα', c.barista], ['Αναλώσιμα', c.consum], ['Καφές & προϊόντα', c.coffee + c.retail], ['Προμήθειες καρτών', c.card]]
+    .map(([name, value], i) => ({ name, value, color: SER[i] })).filter(x => x.value > 0.5);
+  const fx = S.fixed.map(x => ({ name: x.name, value: +x.amount || 0 })).sort((a, b) => b.value - a.value);
+  const fmx = Math.max(1, ...fx.map(x => x.value));
+  setHTML('fx-all', donutBlock(items, { big: eur(R.costs), small: 'έξοδα/μήνα' }) +
+    `<div class="sub2">Τα πάγια, από το μεγαλύτερο</div><div class="bars">${fx.map(x => `<div class="b" data-tip="${attr(tipHTML(esc(x.name), [['', 'Μήνας', eur(x.value)], ['', 'Έτος', eur(x.value * 12)]]))}"><div class="bl"><span>${esc(x.name)}</span><b>${eur(x.value)}</b></div><div class="bt"><div class="bf" style="width:${x.value / fmx * 100}%;background:var(--c2)"></div></div></div>`).join('')}</div>` +
+    row('Σύνολο εξόδων/μήνα', eur(R.costs), 'tot') + row('Χωρίς καθόλου πελάτες (μισθοί + πάγια)', eur(R.cost.fixed + R.payrollBase)));
+}
+
+/* ---------- Partners ---------- */
+function rPartners() {
+  return `
+  <h2>Εταίροι</h2>
+  <p class="lead">${isCafe(S) ? 'Ποιος βάζει πόσα και πώς μοιράζονται τα κέρδη της πιτσαρίας.' : `Ποιος βάζει πόσα και πώς μοιράζονται τα κέρδη. Ο Πάνος φέρνει την πιστοποίηση κουρέα που χρειάζεται για τη λειτουργία· το μερίδιό του αντανακλά αυτή τη συνεισφορά.`}</p>
+  <div id="pt-warn"></div>
+  <div class="grid g3">
+    ${S.partners.map((p, i) => `<div class="card">
+      <div class="hd" style="display:flex;gap:8px;align-items:center">${textIn(`partners.${i}.name`, 'name')}<button class="x" data-act="delPartner" data-i="${i}" title="Αφαίρεση">×</button></div>
+      ${textIn(`partners.${i}.role`, 'small')}
+      <div class="fields" style="margin:10px 0">${field(`partners.${i}.capPct`, 'Βάζει από το κεφάλαιο', { suf: '%', step: 1 })}${field(`partners.${i}.share`, 'Παίρνει από τα κέρδη', { suf: '%', step: 1 })}</div>
+      <div id="pt-out-${i}"></div>
+    </div>`).join('')}
+    <button class="card" data-act="addPartner" style="border-style:dashed;color:var(--muted);min-height:120px;font-weight:600">+ Εταίρος</button>
+  </div>
+  <div class="card sec"><h3>Πότε παίρνει πίσω τα λεφτά του ο καθένας</h3><p class="small" style="margin-top:-6px">Σωρευτικά: μείον όσα έβαλε, συν το μερίδιό του από τα κέρδη (μετά φόρο μερισμάτων), αν μοιράζονται κάθε μήνα.</p><div id="pt-chart"></div></div>`;
+}
+function fPartners(R) {
+  const C = capexTotals(S, R), CF = cashflow(S, C);
+  const cs = S.partners.reduce((a, p) => a + (+p.capPct || 0), 0), ss = S.partners.reduce((a, p) => a + (+p.share || 0), 0);
+  setHTML('pt-warn', (Math.round(cs) !== 100 || Math.round(ss) !== 100) ? `<div class="note warn">Τα ποσοστά πρέπει να αθροίζουν 100%. Κεφάλαιο: ${num1(cs)}%, κέρδη: ${num1(ss)}%.</div>` : '');
+  const dv = 1 - S.settings.dividendTax / 100, own = C.net;
+  // η επιδότηση έχει ήδη αφαιρεθεί από το κεφάλαιο των εταίρων, άρα δεν μοιράζεται ξανά
+  const dist = CF.monthly.map((v, m) => v - (CF.grants[m] || 0)).map(v => v > 0 ? v * dv : v);
+  const y1 = dist.slice(0, 12).reduce((a, b) => a + b, 0);
+  const mFull = Math.max(0, R.net - CF.loan.pay) * dv;
+  const ser = S.partners.map((p, i) => {
+    const cap = own * (+p.capPct || 0) / 100; let c = -cap;
+    return { name: p.name, color: SER[i % 8], values: [c, ...dist.map(v => (c += v * (+p.share || 0) / 100))] };
+  });
+  const w = cw('pt-chart'), H = CF.H, step = w < 600 ? 12 : 6, ticks = [];
+  for (let i = 0; i <= H; i += step) ticks.push(i);
+  setHTML('pt-chart', legend(ser.map(x => [x.color, esc(x.name)])) + lineChart({
+    w, n: H + 1, series: ser, ticks, xLabel: i => i === 0 ? (w < 600 ? '0' : 'Έναρξη') : i + 'ος', label: 'Σωρευτική θέση κάθε εταίρου',
+    tip: i => tipHTML(i === 0 ? 'Έναρξη' : monthName(i), ser.map(x => [x.color, esc(x.name), eur(x.values[i])]))
+  }));
+  S.partners.forEach((p, i) => {
+    const cap = own * (+p.capPct || 0) / 100, m = mFull * (+p.share || 0) / 100;
+    const zi = ser[i].values.findIndex((v, k) => k > 0 && v >= 0);
+    const pb = cap > 0 ? (zi > 0 ? zi : null) : null;
+    setHTML(`pt-out-${i}`, `${row('Ποσό κεφαλαίου', eur(cap))}${row('Μερίδιο/μήνα (πλήρης λειτουργία)', `<span class="${sgn(m)}">${eur(m)}</span>`)}${row('Μερίδιο 1ου έτους', eur(y1 * (+p.share || 0) / 100))}${row('Μερίδιο/έτος μετά', eur(m * 12), 'sub')}${row('Παίρνει πίσω τα λεφτά του', cap > 0 ? (pb ? `τον ${pb}ο μήνα` : `μετά τους ${H} μήνες`) : '—')}`);
+  });
+}
+
+/* ---------- Settings ---------- */
+function rSettings() {
+  const sc = scenarios();
+  return `
+  <h2>Παραδοχές & σενάρια</h2>
+  <p class="lead">Τα νούμερα αυτά επηρεάζουν όλους τους υπολογισμούς. Επιβεβαιώστε τα με τον λογιστή πριν από αποφάσεις.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Λειτουργία</h3><div class="fields">
+      ${field('settings.daysPerMonth', 'Ημέρες λειτουργίας/μήνα', { step: 1 })}
+      ${isCafe(S) ? '' : field('settings.consumablePerCut', 'Αναλώσιμα/κούρεμα', { suf: '€', step: 0.1 })}
+      ${field('settings.rampStart', 'Πελατεία 1ου μήνα', { suf: '%', step: 5 })}
+      ${field('settings.rampMonths', 'Μήνες ως πλήρη πελατεία', { step: 1 })}
+      ${field('settings.horizon', 'Ορίζοντας γραφήματος', { suf: 'μήνες', step: 12 })}
+      ${field('settings.priceGrowth', 'Αύξηση τιμών', { suf: '%/έτος', step: 0.5 })}
+      ${field('settings.wageGrowth', 'Αύξηση μισθών', { suf: '%/έτος', step: 0.5, help: 'Κατώτατος → ~1.000 € ως το 2028' })}
+      ${field('settings.costGrowth', 'Αύξηση παγίων', { suf: '%/έτος', step: 0.5 })}
+    </div></div>
+    <div class="card"><h3>Φόροι & εισφορές</h3><div class="fields">
+      ${isCafe(S) ? field('settings.vatCafe', 'ΦΠΑ εστίασης', { suf: '%', step: 1, help: 'Φαγητό: συνήθως 13% · αναψυκτικά/αλκοόλ 24%' }) : field('settings.vatServices', 'ΦΠΑ κουρέματος', { suf: '%', step: 1 }) + field('settings.vatCoffee', 'ΦΠΑ καφέ', { suf: '%', step: 1 }) + field('settings.vatProducts', 'ΦΠΑ προϊόντων', { suf: '%', step: 1 })}
+      ${field('settings.employerRate', 'Εργοδοτικές εισφορές', { suf: '%', step: 0.01 })}
+      ${field('settings.salaryMonths', 'Μισθοί/έτος', { step: 0.5, help: '14 = με δώρα & επίδομα άδειας' })}
+      ${isCafe(S) ? '' : field('settings.overtimePremium', 'Προσαύξηση υπερωρίας', { suf: '%', step: 5, help: '20% υπερεργασία (41–45 ώρες) · 40% υπερωρία' })}
+      ${field('settings.corpTax', 'Φόρος εταιρείας', { suf: '%', step: 1 })}
+      ${field('settings.dividendTax', 'Φόρος μερισμάτων', { suf: '%', step: 1 })}
+      ${field('settings.cardShare', 'Πληρωμές με κάρτα', { suf: '%', step: 5 })}
+      ${field('settings.cardFee', 'Προμήθεια POS', { suf: '%', step: 0.1 })}
+    </div></div>
+    <div class="card"><h3>Σενάρια</h3>
+      <p class="small" style="margin-top:-6px">Όλες οι αλλαγές και τα σενάρια αποθηκεύονται αυτόματα και είναι κοινά για όλους τους εταίρους (κρυπτογραφημένα με τον κωδικό). Η «Επαναφορά αρχικών» αλλάζει τα νούμερα για όλους.</p>
+      <div class="btns"><input class="txt" id="scnName" placeholder="Όνομα σεναρίου" style="flex:1;min-width:140px;border-color:var(--line);margin:0"><button class="btn" data-act="saveScn">Αποθήκευση</button></div>
+      <div style="margin-top:8px">${Object.keys(sc).filter(n => isCafe(sc[n]) === isCafe(S)).length ? Object.keys(sc).filter(n => isCafe(sc[n]) === isCafe(S)).map(n => `<div class="scn"><span>${esc(n)}</span><span class="btns"><button class="btn sec2" data-act="loadScn" data-n="${esc(n)}">Φόρτωση</button><button class="x" data-act="delScn" data-n="${esc(n)}">×</button></span></div>`).join('') : '<p class="small">Κανένα αποθηκευμένο σενάριο.</p>'}</div>
+      <div class="btns" style="margin-top:12px"><button class="btn sec2" data-act="importCsvBtn">Εισαγωγή CSV</button><button class="btn sec2" data-act="exportCsv">Εξαγωγή CSV</button><button class="btn sec2" data-act="export">Εξαγωγή JSON</button><button class="btn sec2" data-act="import">Εισαγωγή JSON</button><button class="btn sec2" data-act="print">Εκτύπωση</button><button class="btn sec2" data-act="reset" style="color:var(--neg)">Επαναφορά αρχικών</button></div>
+    </div>
+    <div class="card"><h3>Σημειώσεις & ρίσκα</h3>
+      <div class="small" style="display:flex;flex-direction:column;gap:8px">
+        <span><b>Πλατφόρμες delivery:</b> η προμήθεια (συνήθως 15–30%) τρώει μεγάλο μέρος του κέρδους. Δείτε στην «Επισκόπηση» τι αλλάζει αν περισσότερες παραγγελίες έρχονται από τηλέφωνο ή δικό σας site.</span>
+        <span><b>Άδειες:</b> γνωστοποίηση ΚΥΕ (notify-business.gov.gr), ΕΦΕΤ/HACCP, πιστοποιητικά υγείας προσωπικού, πυρασφάλεια. Η απαγωγή/καμινάδα θέλει έγκριση και συχνά συναίνεση πολυκατοικίας.</span>
+        <span><b>Διανομείς:</b> ασφάλιση μηχανακιών και εργαζομένων, κράνη, αποζημίωση χιλιομέτρων αν χρησιμοποιούν δικό τους όχημα.</span>
+        <span><b>Πρώτες ύλες:</b> τυρί και αλεύρι έχουν μεγάλες διακυμάνσεις τιμών. Ελέγξτε στην καρτέλα «Ελάχιστα» πόσο κόστος υλικών αντέχει το μαγαζί.</span>
+        <span><b>Κατώτατος μισθός:</b> 920 € μικτά από 1/4/2026· στόχος ~1.000 € ως το 2028. Οι μισθοί θα ανεβαίνουν.</span>
+        <span><b>Εισφορές διαχειριστή:</b> αν κάποιος εταίρος είναι διαχειριστής ΙΚΕ ή ομόρρυθμος εταίρος ΟΕ, πληρώνει δικές του εισφορές ΕΦΚΑ (~250 €/μήνα). Πρόσθεσέ το στα μηνιαία αν ισχύει.</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   SCENARIOS
+   ========================================================= */
+function scenarios() { try { return JSON.parse(ls.get(LS_SCN)) || {}; } catch (e) { return {}; } }
+
+/* =========================================================
+   CSV IMPORT / EXPORT
+   Columns: section,category,name,field,value,note
+   Sections listed in the file replace that whole list
+   (capex, fixed, service, barber, partner); setting, barista
+   and retail rows update single values.
+   ========================================================= */
+const CSV_COLS = ['section', 'category', 'name', 'field', 'value', 'note'];
+const LIST_SECTIONS = { capex: 'Έξοδα έναρξης', fixed: 'Μηνιαία πάγια', service: 'Υπηρεσίες', barber: 'Κουρείς', partner: 'Εταίροι' };
+const MODE_ALIASES = { salary: 'salary', 'μισθωτός': 'salary', 'μισθωτος': 'salary', 'μισθός': 'salary', commission: 'commission', 'ποσοστό': 'commission', 'ποσοστο': 'commission', rent: 'rent', 'ενοικίαση': 'rent', 'ενοικιαση': 'rent', 'ενοικίαση θέσης': 'rent', partner: 'partner', 'εταίρος': 'partner', 'εταιρος': 'partner' };
+const COFFEE_ALIASES = { free: 'free', 'κερασμένος': 'free', paid: 'paid', 'πωλείται': 'paid', both: 'both', mixed: 'both', 'και τα δύο': 'both', 'μικτό': 'both', none: 'none', 'χωρίς': 'none' };
+const FIELD_MAP = {
+  barber: { otunit: 'otUnit', othoursday: 'otHoursDay', othoursperday: 'otHoursDay', otdays: 'otDays', othours: 'otHours', overtime: 'otHours', otcutsperhour: 'otCutsPerHour', otrate: 'otRate', turnpct: 'turnPct', turnoverpct: 'turnPct', turnbase: 'turnBase', mode: 'mode', cutsperday: 'cutsPerDay', cuts: 'cutsPerDay', salary: 'salary', bonuspct: 'bonusPct', bonus: 'bonusPct', rent: 'rent', barberpct: 'barberPct', commissionpct: 'barberPct', commission: 'barberPct', ticket: 'ticket' },
+  menu: { price: 'price', mix: 'mix', mixpct: 'mix', costpct: 'costPct', cost: 'costPct' },
+  staff: { salary: 'salary', fte: 'fte' },
+  partner: { cappct: 'capPct', capital: 'capPct', share: 'share', profitpct: 'share', sharepct: 'share', role: 'role' },
+  service: { price: 'price', mix: 'mix', mixpct: 'mix' },
+  capex: { amount: 'amount', on: 'on', enabled: 'on', qty: 'qty', quantity: 'qty', unit: 'unit', unitprice: 'unit', price: 'unit' },
+  fixed: { amount: 'amount' }
+};
+const normKey = k => String(k || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const pickKey = (obj, k) => Object.keys(obj).find(x => normKey(x) === normKey(k));
+
+function csvNum(v) {
+  let t = String(v ?? '').replace(/[€%\s]/g, '');
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d+,\d+$/.test(t)) t = t.replace(',', '.');
+  else t = t.replace(/,/g, '');
+  const n = parseFloat(t);
+  return isFinite(n) ? n : null;
+}
+const csvBool = v => !/^(0|no|false|όχι|οχι|off)$/i.test(String(v).trim());
+
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : (first.includes('\t') && !first.includes(',') ? '\t' : ',');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  const head = (rows.shift() || []).map(h => normKey(h));
+  const idx = Object.fromEntries(CSV_COLS.map(c => [c, head.indexOf(c)]));
+  if (idx.section < 0 || idx.value < 0) throw new Error('Το CSV πρέπει να έχει στήλες: ' + CSV_COLS.join(', '));
+  return rows.filter(r => r.some(x => String(x).trim() !== '')).map(r => Object.fromEntries(CSV_COLS.map(c => [c, idx[c] >= 0 ? String(r[idx[c]] ?? '').trim() : ''])));
+}
+
+function csvToState(rows, base) {
+  const next = clone(base), warn = [], lists = {}, counts = {};
+  const order = {};
+  const getItem = (sec, key, make) => {
+    lists[sec] = lists[sec] || new Map(); order[sec] = order[sec] || [];
+    if (!lists[sec].has(key)) { lists[sec].set(key, make()); order[sec].push(key); }
+    return lists[sec].get(key);
+  };
+  rows.forEach((r, n) => {
+    const line = n + 2;
+    const sec = normKey(r.section).replace(/s$/, '');
+    const f = normKey(r.field);
+    if (sec === 'capex' || sec === 'fixed') {
+      if (!r.name) { warn.push(`Γραμμή ${line}: λείπει όνομα`); return; }
+      const it = sec === 'capex'
+        ? getItem(sec, (r.category || 'Λοιπά') + '|' + r.name, () => ({ cat: r.category || 'Λοιπά', name: r.name, amount: 0, qty: 1, unit: null, on: true, note: '' }))
+        : getItem(sec, r.name, () => ({ name: r.name, amount: 0, note: '' }));
+      const key = FIELD_MAP[sec][f || 'amount'];
+      if (key === 'on') it.on = csvBool(r.value);
+      else if (key === 'qty' || key === 'unit') { const v = csvNum(r.value); if (v == null) warn.push(`Γραμμή ${line}: μη έγκυρος αριθμός «${r.value}»`); else it[key] = v; }
+      else if (key === 'amount') { const v = csvNum(r.value); if (v == null) warn.push(`Γραμμή ${line}: μη έγκυρο ποσό «${r.value}»`); else it.amount = v; }
+      else warn.push(`Γραμμή ${line}: άγνωστο πεδίο «${r.field}»`);
+      if (r.note) it.note = r.note;
+    } else if (sec === 'service' || sec === 'barber' || sec === 'partner' || sec === 'menu' || sec === 'staff') {
+      if (!r.name) { warn.push(`Γραμμή ${line}: λείπει όνομα`); return; }
+      const make = { service: () => ({ name: r.name, price: 0, mix: 0 }), barber: () => Object.assign(blankBarber(1), { name: r.name }), partner: () => ({ name: r.name, capPct: 0, share: 0, role: '' }),
+        menu: () => ({ name: r.name, price: 0, mix: 0, costPct: 30 }), staff: () => ({ name: r.name, salary: 920, fte: 100 }) }[sec];
+      const it = getItem(sec, r.name, make);
+      const key = FIELD_MAP[sec][f];
+      if (!key) { warn.push(`Γραμμή ${line}: άγνωστο πεδίο «${r.field}» για ${sec}`); return; }
+      if (key === 'otUnit') { const u = /day|ημ/i.test(r.value) ? 'day' : 'month'; it.otUnit = u; return; }
+      if (key === 'mode') { const m = MODE_ALIASES[String(r.value).toLowerCase().trim()]; if (m) it.mode = m; else warn.push(`Γραμμή ${line}: άγνωστο μοντέλο «${r.value}»`); }
+      else if (key === 'role') it.role = r.value;
+      else { const v = csvNum(r.value); if (v == null) warn.push(`Γραμμή ${line}: μη έγκυρος αριθμός «${r.value}»`); else it[key] = v; }
+    } else if (sec === 'setting' || sec === 'barista' || sec === 'retail' || sec === 'sale') {
+      const target = sec === 'setting' ? next.settings : sec === 'sale' ? next.sales : next[sec];
+      if (!target) { warn.push(`Γραμμή ${line}: η ενότητα «${r.section}» δεν ισχύει για αυτή την επιχείρηση`); return; }
+      const key = pickKey(target, r.field);
+      if (!key) { warn.push(`Γραμμή ${line}: άγνωστη ρύθμιση «${r.field}»`); return; }
+      if (key === 'enabled') target[key] = csvBool(r.value);
+      else if (key === 'coffeeMode') { const m = COFFEE_ALIASES[String(r.value).toLowerCase().trim()]; if (m) target[key] = m; else warn.push(`Γραμμή ${line}: άγνωστος τρόπος καφέ «${r.value}»`); }
+      else { const v = csvNum(r.value); if (v == null) warn.push(`Γραμμή ${line}: μη έγκυρος αριθμός «${r.value}»`); else target[key] = v; }
+      counts[sec] = (counts[sec] || 0) + 1;
+    } else warn.push(`Γραμμή ${line}: άγνωστη ενότητα «${r.section}»`);
+  });
+  const target = { capex: 'capex', fixed: 'fixed', service: 'services', barber: 'barbers', partner: 'partners', menu: 'menu', staff: 'staff' };
+  Object.keys(lists).forEach(sec => { next[target[sec]] = order[sec].map(k => lists[sec].get(k)); counts[sec] = order[sec].length; });
+  return { next, warn, counts };
+}
+
+function stateToCsv(st) {
+  const out = [CSV_COLS];
+  const add = (...r) => out.push(r);
+  st.capex.forEach(x => { add('capex', x.cat, x.name, 'qty', x.qty ?? 1, ''); add('capex', x.cat, x.name, 'unit', x.unit ?? x.amount, x.note || ''); if (!x.on) add('capex', x.cat, x.name, 'on', 0, ''); });
+  st.fixed.forEach(x => add('fixed', '', x.name, 'amount', x.amount, x.note || ''));
+  if (isCafe(st)) {
+    st.menu.forEach(x => ['price', 'mix', 'costPct'].forEach(k => add('menu', '', x.name, k, x[k], '')));
+    st.staff.forEach(x => ['salary', 'fte'].forEach(k => add('staff', '', x.name, k, x[k], '')));
+    Object.entries(st.sales).forEach(([k, v]) => add('sales', '', '', k, v, ''));
+  } else {
+    st.services.forEach(x => { add('service', '', x.name, 'price', x.price, ''); add('service', '', x.name, 'mix', x.mix, ''); });
+    st.barbers.forEach(b => ['mode', 'cutsPerDay', 'salary', 'bonusPct', 'rent', 'barberPct', 'ticket'].forEach(k => add('barber', '', b.name, k, b[k], '')));
+    Object.entries(st.barista).forEach(([k, v]) => add('barista', '', '', k, typeof v === 'boolean' ? (v ? 1 : 0) : v, ''));
+    Object.entries(st.retail).forEach(([k, v]) => add('retail', '', '', k, v, ''));
+  }
+  st.partners.forEach(p => ['capPct', 'share', 'role'].forEach(k => add('partner', '', p.name, k, p[k], '')));
+  Object.entries(st.settings).forEach(([k, v]) => add('setting', '', '', k, v, ''));
+  return out.map(r => r.map(c => { const t = String(c ?? ''); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(',')).join('\n');
+}
+
+async function importCsvFile(f) {
+  try {
+    const rows = parseCsv(await f.text());
+    if (!rows.length) { toast('Το CSV είναι άδειο'); return; }
+    const { next, warn, counts } = csvToState(rows, S);
+    const labels = Object.assign({}, LIST_SECTIONS, { setting: 'Παραδοχές', barista: 'Μπαρίστα/καφές', retail: 'Λιανική' });
+    const lines = Object.entries(counts).map(([k, n]) => `• ${labels[k]}: ${n}${LIST_SECTIONS[k] ? ' (αντικαθιστά τη λίστα)' : ' τιμές'}`);
+    const msg = `Εισαγωγή CSV — ${rows.length} γραμμές\n\n${lines.join('\n')}` +
+      (warn.length ? `\n\n${warn.length} προειδοποιήσεις:\n${warn.slice(0, 8).join('\n')}${warn.length > 8 ? '\n…' : ''}` : '') +
+      `\n\nΗ τωρινή έκδοση θα κρατηθεί ως σενάριο. Να γίνει η εισαγωγή για όλους;`;
+    if (!confirm(msg)) return;
+    const sc = scenarios(); sc[`Πριν την εισαγωγή CSV ${new Date().toLocaleString('el-GR')}`] = clone(S); ls.set(LS_SCN, JSON.stringify(sc));
+    sync.note = (VIEW === 'target' ? 'Στόχος · ' : '') + `Εισαγωγή CSV «${f.name}» (${rows.length} γραμμές: ${Object.entries(counts).map(([k, n]) => `${labels[k]} ${n}`).join(', ')})`;
+    S = hydrate(next); save(); renderView(); toast('Η εισαγωγή ολοκληρώθηκε');
+  } catch (err) { console.error(err); alert('Δεν διαβάστηκε το CSV: ' + err.message); }
+}
+
+/* =========================================================
+   SHARED SYNC (Supabase)
+   State is encrypted in the browser with DATA_KEY (baked into the
+   encrypted app). Each user has a personal write token; the server
+   checks sha256(token), so it knows who saved what (history).
+   ========================================================= */
+const SYNC_URL = 'https://miaaynxgowqyyivtdnhs.supabase.co';
+const SYNC_KEY = 'sb_publishable_6xYzhezNfoXDbCQ1GKzupA_bQcuel3X';
+const DATA_KEY = '__PIZZA_DATA_KEY__';
+const AUTH = window.__pizza || null;
+const sync = { on: false, key: null, version: null, timer: null, pending: false, saving: false, state: 'local', by: '', at: null, base: null, note: '' };
+const who = () => (AUTH && AUTH.user) || '';
+const b64e = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const fmtTime = t => t ? new Date(t).toLocaleString('el-GR', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+
+function setSync(st) {
+  sync.state = st;
+  const map = {
+    local: ['var(--muted)', 'μόνο σε αυτή τη συσκευή'],
+    ok: ['var(--pos)', `${who() ? who() + ' · ' : ''}τελευταία αλλαγή ${fmtTime(sync.at)}${sync.by ? ' (' + sync.by + ')' : ''}`],
+    pending: ['var(--accent)', 'αποθήκευση…'],
+    err: ['var(--neg)', 'χωρίς σύνδεση — οι αλλαγές μένουν τοπικά'],
+    denied: ['var(--neg)', 'ο κωδικός σου δεν επιτρέπει αποθήκευση']
+  };
+  let [c, txt] = map[st] || map.local;
+  if (typeof VIEW !== 'undefined' && VIEW === 'play') { c = 'var(--c1)'; txt = 'παίζεις · δεν αποθηκεύεται'; }
+  const el = $('subtitle');
+  if (el) el.innerHTML = `<span style="color:${c}">●</span> ${esc(txt)}`;
+}
+async function rpc(fn, body) {
+  const r = await fetch(`${SYNC_URL}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: SYNC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+  const txt = await r.text();
+  if (!r.ok) { const e = new Error(txt); e.status = r.status; throw e; }
+  return txt ? JSON.parse(txt) : null;
+}
+async function encryptObj(o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, sync.key, new TextEncoder().encode(JSON.stringify(o)));
+  return JSON.stringify({ i: b64e(iv), c: b64e(ct) });
+}
+async function decryptObj(s) {
+  const p = JSON.parse(s);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(p.i) }, sync.key, b64d(p.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const snapshot = () => {
+  const t = cur('target');
+  return { state: clone(cur('base')), target: t ? clone(t) : null, scenarios: scenarios() };
+};
+
+async function syncInit() {
+  if (!AUTH || !AUTH.token || !/^[0-9a-f]{64}$/.test(DATA_KEY) || !window.crypto || !crypto.subtle) { setSync('local'); return; }
+  setSync('pending');
+  try {
+    const raw = Uint8Array.from(DATA_KEY.match(/../g).map(h => parseInt(h, 16)));
+    sync.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    sync.on = true;
+    rpc('pizza_login', { p_token: AUTH.token }).catch(e => { if (e.status === 403 || /forbidden/.test(e.message)) setSync('denied'); });
+    await pull({ initial: true });
+    setInterval(() => { if (!document.hidden) pull({}); }, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pull({}); });
+  } catch (e) { console.error(e); setSync('err'); }
+}
+async function pull({ initial = false, force = false }) {
+  if (!sync.on || (!force && (sync.pending || sync.saving))) return;
+  try {
+    const r = await rpc('pizza_load');
+    if (!r) { if (initial) { sync.base = { state: hydrate(null), scenarios: {} }; sync.note = 'Πρώτη αποθήκευση'; await push(); } else setSync('ok'); return; }
+    if (r.version === sync.version) { if (sync.state !== 'denied') setSync('ok'); return; }
+    let o;
+    try { o = await decryptObj(r.data); }
+    catch (e) { console.error('cannot decrypt shared state', e); setSync('err'); return; }
+    const editing = document.activeElement && document.activeElement.matches('#view input, #view select');
+    if (!initial && !force && editing) return; // retry on next poll, don't steal focus
+    sync.version = r.version; sync.by = r.updated_by || ''; sync.at = r.updated_at;
+    sync.base = applyShared(o);
+    renderView();
+    setSync('ok');
+    if (!initial && sync.by && sync.by !== who()) toast(`Νέα έκδοση από ${sync.by}`);
+  } catch (e) { console.error(e); setSync('err'); }
+}
+function schedulePush() {
+  if (!sync.on) return;
+  sync.pending = true; setSync('pending');
+  clearTimeout(sync.timer);
+  sync.timer = setTimeout(push, 1500);
+}
+async function push() {
+  sync.pending = false;
+  const snap = snapshot();
+  const changes = (sync.note ? [sync.note] : []).concat(sync.base ? diffStates(sync.base, snap) : []);
+  if (!changes.length && sync.version != null) { setSync('ok'); return; }
+  sync.saving = true;
+  try {
+    const data = await encryptObj(snap);
+    const log = await encryptObj({ changes });
+    const r = await rpc('pizza_save', { p_token: AUTH.token, p_data: data, p_version: sync.version, p_log: log });
+    if (r && r.ok) {
+      sync.version = r.version; sync.by = r.user || who(); sync.at = new Date().toISOString(); sync.base = snap; sync.note = '';
+      setSync('ok');
+      if (TAB === 'history') loadHistory();
+    } else if (r && r.conflict) {
+      sync.saving = false;
+      toast('Κάποιος άλλος άλλαξε κάτι ταυτόχρονα — φορτώθηκε η δική του έκδοση');
+      await pull({ force: true });
+    }
+  } catch (e) {
+    console.error(e);
+    setSync(e.status === 403 || /forbidden|42501/.test(e.message) ? 'denied' : 'err');
+  } finally {
+    sync.saving = false;
+    if (sync.pending) { clearTimeout(sync.timer); sync.timer = setTimeout(push, 1500); }
+  }
+}
+
+/* ---------- human-readable diff for the history ---------- */
+const SEC_LABEL = { menu: 'Προϊόν', staff: 'Υπάλληλος', sales: 'Πωλήσεις', barbers: 'Κουρέας', services: 'Υπηρεσία', capex: 'Έξοδο έναρξης', fixed: 'Πάγιο', partners: 'Εταίρος', settings: 'Παραδοχές', barista: 'Μπαρίστα/καφές', retail: 'Λιανική', finance: 'Χρηματοδότηση' };
+const F_LABEL = {
+  cutsPerDay: 'κουρέματα/ημέρα', salary: 'μισθός', bonusPct: 'bonus %', rent: 'ενοίκιο θέσης', barberPct: 'ποσοστό κουρέα', turnPct: '% επί τζίρου', otHours: 'ώρες υπερωρίας/μήνα', otUnit: 'υπερωρίες μετρούνται', otHoursDay: 'ώρες υπερωρίας/ημέρα', otDays: 'ημέρες με υπερωρία', otCutsPerHour: 'κουρέματα/ώρα υπερωρίας', otRate: 'κόστος ώρας υπερωρίας', overtimePremium: 'προσαύξηση υπερωρίας', turnBase: 'τζίρος από', ticket: 'μέση τιμή', mode: 'μοντέλο',
+  costPct: 'κόστος υλικών %', fte: 'απασχόληση %', ordersPerDay: 'παραγγελίες/ημέρα', itemsPerOrder: 'τεμάχια/παραγγελία', openHours: 'ώρες λειτουργίας/ημέρα', vatCafe: 'ΦΠΑ εστίασης', deliveryShare: 'παραγγελίες μέσω πλατφόρμας %', deliveryFee: 'προμήθεια πλατφόρμας %', name: 'όνομα', amount: 'ποσό', qty: 'τεμάχια', unit: 'τιμή τεμαχίου', on: 'ενεργό', price: 'τιμή', mix: '% πελατών', capPct: '% κεφαλαίου', share: '% κερδών', role: 'ρόλος', note: 'σημείωση', cat: 'κατηγορία',
+  enabled: 'μπαρίστα', fte: 'απασχόληση %', coffeeMode: 'καφές', cupsPerDay: 'καφέδες/ημέρα', takeRate: '% που παίρνουν καφέ', freeAll: 'δωρεάν καφές σε όλους τους πελάτες', costPerCup: 'κόστος/καφέ', sales: 'πωλήσεις', margin: 'περιθώριο %',
+  loan: 'δάνειο', rate: 'επιτόκιο', years: 'διάρκεια (έτη)', grant: 'επιδότηση', grantMonth: 'μήνας επιδότησης', grantOn: 'επιδότηση ενεργή', grantNonRepay: 'επιδότηση μη επιστρεπτέα', grantRepayYears: 'επιστροφή επιδότησης (έτη)', grantGrace: 'χάριτος επιδότησης (μήνες)',
+  daysPerMonth: 'ημέρες/μήνα', vatServices: 'ΦΠΑ κουρέματος', vatCoffee: 'ΦΠΑ καφέ', vatProducts: 'ΦΠΑ προϊόντων', employerRate: 'εργοδοτικές εισφορές', salaryMonths: 'μισθοί/έτος',
+  cardShare: '% με κάρτα', cardFee: 'προμήθεια POS', consumablePerCut: 'αναλώσιμα/κούρεμα', corpTax: 'φόρος εταιρείας', dividendTax: 'φόρος μερισμάτων', rampMonths: 'μήνες ως πλήρη πελατεία',
+  rampStart: 'πελατεία 1ου μήνα', reserveMonths: 'αποθεματικό (μήνες)', contingencyPct: 'απρόβλεπτα %', horizon: 'ορίζοντας', priceGrowth: 'αύξηση τιμών', wageGrowth: 'αύξηση μισθών', costGrowth: 'αύξηση παγίων', goalNet: 'ελάχιστο καθαρό που θέλουμε'
+};
+function fmtV(k, v) {
+  if (typeof v === 'boolean') return v ? 'ναι' : 'όχι';
+  if (k === 'mode') return (MODES[v] || {}).label || v;
+  if (k === 'otUnit') return { month: 'ανά μήνα', day: 'ανά ημέρα' }[v] || v;
+  if (k === 'turnBase') return { shop: 'όλο το μαγαζί', own: 'δικά του κουρέματα' }[v] || v;
+  if (k === 'coffeeMode') return { free: 'κερασμένος', paid: 'πωλείται', both: 'πωλείται + κερασμένος', none: 'χωρίς' }[v] || v;
+  if (typeof v === 'number') return num1(v);
+  return `«${v ?? ''}»`;
+}
+function diffPair(aS, aT, bS, bT, pre) {
+  const out = (aS ? diffOne(aS, bS) : ['Δημιουργήθηκε']).map(x => pre + x);
+  if (bT) {
+    if (!aT) out.push(pre + 'Δημιουργήθηκε ο «Στόχος»', ...diffOne(bS, bT).map(x => pre + 'Στόχος · ' + x));
+    else out.push(...diffOne(aT, bT).filter(x => !/κλείδωσε/i.test(x)).map(x => pre + 'Στόχος · ' + x));
+  } else if (aT) out.push(pre + 'Διαγράφηκε ο «Στόχος»');
+  return out;
+}
+function diffStates(a, b) {
+  const out = diffPair(a.state, a.target, b.state, b.target, '');
+  const sa = Object.keys(a.scenarios || {}), sb = Object.keys(b.scenarios || {});
+  sb.filter(n => !sa.includes(n)).forEach(n => out.push(`+ Σενάριο «${n}»`));
+  sa.filter(n => !sb.includes(n)).forEach(n => out.push(`− Σενάριο «${n}»`));
+  return out;
+}
+function diffOne(A, B) {
+  const out = [];
+  ['barbers', 'services', 'capex', 'fixed', 'partners', 'menu', 'staff'].forEach(sec => {
+    const xa = A[sec] || [], xb = B[sec] || [], L = SEC_LABEL[sec];
+    const fieldDiff = (p, q) => Object.keys(Object.assign({}, p, q)).forEach(k => {
+      if (k !== 'name' && JSON.stringify(p[k]) !== JSON.stringify(q[k])) out.push(`${L} «${q.name}»: ${F_LABEL[k] || k} ${fmtV(k, p[k])} → ${fmtV(k, q[k])}`);
+    });
+    if (xa.length === xb.length) {
+      xa.forEach((p, i) => { const q = xb[i]; if (p.name !== q.name) out.push(`${L}: μετονομασία «${p.name}» → «${q.name}»`); fieldDiff(p, q); });
+    } else {
+      const ka = new Map(xa.map(x => [x.name, x])), kb = new Map(xb.map(x => [x.name, x]));
+      xb.forEach(q => { if (!ka.has(q.name)) out.push(`+ ${L}: «${q.name}»`); else fieldDiff(ka.get(q.name), q); });
+      xa.forEach(p => { if (!kb.has(p.name)) out.push(`− ${L}: «${p.name}»`); });
+    }
+  });
+  ['settings', 'barista', 'retail', 'finance', 'sales'].forEach(sec => {
+    const p = A[sec] || {}, q = B[sec] || {};
+    Object.keys(q).forEach(k => { if (JSON.stringify(p[k]) !== JSON.stringify(q[k])) out.push(`${SEC_LABEL[sec]}: ${F_LABEL[k] || k} ${fmtV(k, p[k])} → ${fmtV(k, q[k])}`); });
+  });
+  if (!!A.locked !== !!B.locked) out.push(B.locked ? 'Κλείδωσε τα νούμερα' : 'Ξεκλείδωσε τα νούμερα');
+  return out;
+}
+
+/* ---------- History tab ---------- */
+function rHistory() {
+  return `
+  <h2>Ιστορικό</h2>
+  <p class="lead">Ποιος άλλαξε τι και πότε, και ποιος συνδέθηκε. Κάθε αλλαγή κρατά ολόκληρη την έκδοση· μπορείς να γυρίσεις σε όποια θέλεις.</p>
+  <div class="btns" style="margin-bottom:12px"><label class="chk"><input type="checkbox" id="histLogins"${ls.get('pizza.histLogins') === '0' ? '' : ' checked'}> Δείξε και τις συνδέσεις</label><button class="btn sec2" data-act="histReload">Ανανέωση</button></div>
+  <div id="hist">${sync.on ? '<p class="small">Φόρτωση…</p>' : '<p class="small">Το ιστορικό είναι διαθέσιμο μόνο στη δημοσιευμένη σελίδα με κωδικό.</p>'}</div>`;
+}
+let histSeq = 0;
+const hhmm = x => x ? new Date(x).toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) : '';
+async function loadHistory() {
+  if (!sync.on || !$('hist')) return;
+  const my = ++histSeq;
+  try {
+    const rows = await rpc('pizza_log_list', { p_token: AUTH.token, p_limit: 200 });
+    const logins = ls.get('pizza.histLogins') !== '0';
+    const items = [];
+    for (const r of rows) {
+      if (r.kind === 'login' && !logins) continue;
+      let ch = [];
+      if (r.kind === 'change' && r.summary) { try { ch = (await decryptObj(r.summary)).changes || []; } catch (e) { ch = ['(δεν διαβάζεται)']; } }
+      items.push({ r, ch });
+    }
+    if (my !== histSeq || !$('hist')) return;
+    // ενώνει συνεχόμενες αλλαγές του ίδιου ατόμου μέσα σε 5 λεπτά (π.χ. ενδιάμεσα πληκτρολόγησης)
+    const merged = [];
+    for (const it of items) {
+      const last = merged[merged.length - 1];
+      if (last && it.r.kind === 'change' && last.r.kind === 'change' && last.r.user_name === it.r.user_name &&
+          new Date(last.first).getTime() - new Date(it.r.at).getTime() <= 5 * 60000) {
+        last.parts.unshift(it.ch); last.first = it.r.at;
+      } else merged.push({ r: it.r, ch: it.ch, parts: [it.ch], first: it.r.at });
+    }
+    merged.forEach(g => {
+      if (g.parts.length < 2) return;
+      const order = [], map = new Map();
+      g.parts.flat().forEach(line => {
+        const m = line.match(/^(.*) (\S+) → (.*)$/);
+        if (!m) { order.push({ raw: line }); return; }
+        const cur = map.get(m[1]);
+        if (cur) cur.to = m[3]; else { const o = { key: m[1], from: m[2], to: m[3] }; map.set(m[1], o); order.push(o); }
+      });
+      g.ch = order.filter(o => o.raw || o.from !== o.to).map(o => o.raw || `${o.key} ${o.from} → ${o.to}`);
+      if (!g.ch.length) g.ch = ['(καμία καθαρή αλλαγή)'];
+    });
+    items.length = 0; items.push(...merged);
+    const byDay = {};
+    items.forEach(it => { const d = new Date(it.r.at).toLocaleDateString('el-GR', { weekday: 'long', day: 'numeric', month: 'long' }); (byDay[d] = byDay[d] || []).push(it); });
+    $('hist').innerHTML = items.length ? Object.entries(byDay).map(([d, list]) => `<div class="card" style="margin-bottom:12px"><h3 style="text-transform:capitalize">${esc(d)}</h3>${list.map(({ r, ch, first }) => `
+      <div class="hrow ${r.kind}">
+        <div class="hmeta"><b>${esc(r.user_name)}</b><span class="small">${hhmm(first) !== hhmm(r.at) ? `${hhmm(first)}–${hhmm(r.at)}` : hhmm(r.at)}</span></div>
+        ${r.kind === 'login' ? '<div class="small">συνδέθηκε</div>' : `<ul class="hch">${ch.slice(0, 12).map(c => `<li>${esc(c)}</li>`).join('')}${ch.length > 12 ? `<li class="small">και ${ch.length - 12} ακόμα</li>` : ''}</ul>
+        ${r.has_snapshot ? `<button class="btn sec2 hbtn" data-act="restore" data-id="${r.id}" data-at="${esc(r.at)}">Επαναφορά σε αυτή την έκδοση</button>` : ''}`}
+      </div>`).join('')}</div>`).join('') : '<p class="small">Κανένα συμβάν ακόμα.</p>';
+  } catch (e) { console.error(e); if ($('hist')) $('hist').innerHTML = '<p class="small neg">Δεν φορτώθηκε το ιστορικό.</p>'; }
+}
+async function restoreVersion(id, at) {
+  if (S.locked) { toast('Κλειδωμένο — πάτα «Ξεκλείδωμα»'); return; }
+  if (!confirm(`Επαναφορά όλων των νούμερων στην έκδοση της ${fmtTime(at)}; Θα ισχύσει για όλους.`)) return;
+  if (VIEW === 'play') setView('base');
+  try {
+    const r = await rpc('pizza_log_get', { p_token: AUTH.token, p_id: +id });
+    const o = await decryptObj(r.snapshot);
+    applyShared(o);
+    sync.note = `Επαναφορά στην έκδοση της ${fmtTime(at)} (${r.user_name})`;
+    save(); renderView(); toast('Έγινε επαναφορά');
+  } catch (e) { console.error(e); toast('Η επαναφορά απέτυχε'); }
+}
+
+/* =========================================================
+   RENDER LOOP
+   ========================================================= */
+function renderTabs() {
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button class="${k === TAB ? 'on' : ''}" data-act="tab" data-tab="${k}">${t.label}</button>`).join('');
+}
+const BUILD = '__PIZZA_BUILD__';
+async function doRefresh() {
+  const btn = $('refreshBtn'); btn.classList.add('spin');
+  try {
+    let newer = false;
+    if (/^\d{14}$/.test(BUILD)) {
+      const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
+      newer = /^\d{14}$/.test(v) && v !== BUILD;
+    }
+    if (newer) {
+      toast('Νέα έκδοση — φόρτωση…');
+      await fetch(location.pathname, { cache: 'reload' }).catch(() => {});
+      setTimeout(() => location.reload(), 300);
+      return;
+    }
+    if (sync.on) { sync.version = null; await pull({ force: true }); toast(sync.state === 'err' ? 'Χωρίς σύνδεση' : 'Ενημερώθηκε'); }
+    else { renderView(); toast('Ενημερώθηκε'); }
+  } catch (e) { console.error(e); toast('Η ανανέωση απέτυχε'); }
+  finally { btn.classList.remove('spin'); }
+}
+const LOCK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+const PLAY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="4" width="13" height="8" rx="4"/><path d="M4.5 8h3M6 6.5v3"/><circle cx="10.5" cy="7" r=".7" fill="currentColor"/><circle cx="11.8" cy="9" r=".7" fill="currentColor"/></svg>';
+const TARGET_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".8" fill="currentColor"/></svg>';
+function renderView() {
+  if (!TABS[TAB]) TAB = 'overview';
+  renderTabs();
+  setTimeout(() => { if (TAB === 'history') loadHistory(); }, 0);
+  document.body.classList.add('cafe');
+  document.title = 'Pizza · επιχειρηματικό πλάνο';
+  document.body.classList.toggle('target', VIEW === 'target');
+  document.body.classList.toggle('play', VIEW === 'play');
+  const back = `<span class="lbl">← Τωρινά</span><span class="ico">←</span>`;
+  const vb = $('viewBtn'), pb = $('playBtn');
+  vb.classList.toggle('on', VIEW === 'target');
+  vb.title = VIEW === 'target' ? 'Πίσω στα τωρινά νούμερα' : 'Στόχος: κοινά, ξεχωριστά νούμερα που θέλετε να πετύχετε';
+  vb.innerHTML = VIEW === 'target' ? back : TARGET_SVG + '<span class="lbl">Στόχος</span>';
+  pb.classList.toggle('on', VIEW === 'play');
+  pb.title = VIEW === 'play' ? 'Πίσω στα τωρινά νούμερα' : 'Παίξε: δοκίμασε νούμερα μόνο για σένα, χωρίς να αλλάξει τίποτα για τους άλλους';
+  pb.innerHTML = VIEW === 'play' ? back : PLAY_SVG + '<span class="lbl">Παίξε</span>';
+  const locked = !!S.locked && VIEW !== 'play';
+  const bar = VIEW === 'target' ? `<div class="tgtbar"><span class="t">ΣΤΟΧΟΣ</span> <span class="small">— κοινά, ξεχωριστά νούμερα, όπως θα θέλατε να είναι. Ό,τι αλλάζεις εδώ δεν πειράζει τα τωρινά.</span>
+    <div class="cmp" id="tgtcmp"></div>
+    <div class="btns"><button class="btn" data-act="view">← Πίσω στα τωρινά</button><button class="btn sec2" data-act="tgtReset">Ξανά από τα τωρινά</button></div></div>`
+    : VIEW === 'play' ? `<div class="tgtbar playbar"><span class="t">ΠΑΙΞΕ</span> <span class="small">— μόνο για σένα. Άλλαξε ό,τι θέλεις· τίποτα δεν αποθηκεύεται για τους άλλους και δεν μπαίνει στο ιστορικό.</span>
+    <div class="cmp" id="tgtcmp"></div>
+    <div class="btns"><button class="btn" data-act="play">← Πίσω στα τωρινά</button><button class="btn sec2" data-act="playReset">Ξανά από τα τωρινά</button><button class="btn sec2" data-act="playFromTarget">Πάρε τον Στόχο</button><button class="btn sec2" data-act="playToTarget">Κάν' το Στόχο</button></div></div>` : '';
+  $('view').innerHTML = bar + (locked ? `<div class="lockbar"><span>${LOCK_SVG}Κλειδωμένο — τα νούμερα δεν αλλάζουν.</span><button class="btn sec2" data-act="lock">Ξεκλείδωμα</button></div>` : '') + TABS[TAB].render();
+  document.body.classList.toggle('locked', locked);
+  if (locked) $('view').querySelectorAll('[data-k]').forEach(e => { e.disabled = true; });
+  if (VIEW === 'play') setSync(sync.state);
+  const lb = $('lockBtn');
+  lb.innerHTML = LOCK_SVG + `<span class="lbl">${S.locked ? 'Κλειδωμένο' : 'Κλείδωμα'}</span>`;
+  lb.classList.toggle('on', !!S.locked);
+  refresh();
+}
+let rfq = 0;
+function refreshSoon() { if (rfq) return; rfq = requestAnimationFrame(() => { rfq = 0; refresh(); }); }
+function refresh() {
+  CHARTS.clear(); chartSeq = 0; hideTip();
+  const R = compute(S), C = capexTotals(S, R), CF = cashflow(S, C);
+  const c = R.cost;
+  const costTip = tipHTML('Κόστος ανά μήνα', [...costParts(R).map(([l, v]) => ['', l, eur(v)]), ['', 'Φόρος', eur(R.tax)]]);
+  $('strip').innerHTML = [
+    ['Καθαρό/μήνα', `<span class="${sgn(R.net)}">${eur(R.net)}</span>`],
+    ['Κόστος/μήνα', eur(R.costs), costTip],
+    ['Έσοδα/μήνα', eur(R.revenue)],
+    ['Κεφάλαιο', eur(C.net), capTip(C)],
+    ['Απόσβεση', CF.payback ? `${CF.payback} μήνες` : '—'],
+    [isCafe(S) ? 'Παραγγελίες/μήνα' : 'Πελάτες/μήνα', num(R.clients)]
+  ].map(([l, v, t]) => `<div class="st"${t ? ` data-tip="${attr(t)}"` : ''}><span>${l}</span><b>${v}</b></div>`).join('');
+  document.querySelectorAll('[data-show]').forEach(e => { e.textContent = getPath(S, e.dataset.show); });
+  TABS[TAB].fill(R);
+  if (VIEW !== 'base' && $('tgtcmp')) {
+    const B = baseState(), RB = compute(B), CB = capexTotals(B, RB), FB = cashflow(B, CB);
+    const S0 = S; S = B; const BB = breakeven(B); S = S0; const BT = breakeven(S);
+    const d = (a, b, inv) => { const x = a - b; if (Math.abs(x) < 0.5) return ''; const good = inv ? x < 0 : x > 0; return `<em class="${good ? 'pos' : 'neg'}">${x > 0 ? '+' : '−'}${eur(Math.abs(x))}</em>`; };
+    $('tgtcmp').innerHTML = [
+      ['Καθαρό/μήνα', `${eur(R.net)}${d(R.net, RB.net)}`, `τωρινά ${eur(RB.net)}`],
+      ['Απόσβεση', CF.payback ? `${CF.payback} μήνες` : `> ${CF.H}`, `τωρινά ${FB.payback ? FB.payback + ' μήνες' : '> ' + FB.H}`],
+      ['Κεφάλαιο εταίρων', `${eur(C.net)}${d(C.net, CB.net, true)}`, `τωρινά ${eur(CB.net)}`],
+      ['Πελάτες/μήνα', num(R.clients), `τωρινά ${num(RB.clients)} · νεκρό σημείο ${BT.cpd != null ? num1(BT.cpd) : '—'}`]
+    ].map(([l, v, e]) => `<div><span>${l}</span><b>${v}</b><span>${e}</span></div>`).join('');
+  }
+}
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'histLogins') { ls.set('pizza.histLogins', e.target.checked ? '1' : '0'); loadHistory(); return; }
+  const el = e.target.closest('[data-k]');
+  if (!el || (S.locked && VIEW !== 'play')) return;
+  const t = el.dataset.t;
+  let v;
+  if (t === 'b') v = el.checked;
+  else if (t === 'n') { v = parseFloat(String(el.value).replace(',', '.')); if (!isFinite(v)) v = 0; }
+  else v = el.value;
+  setPath(S, el.dataset.k, v);
+  const cm = el.dataset.k.match(/^capex\.(\d+)\.(qty|unit)$/);
+  if (cm) { const x = S.capex[+cm[1]]; x.amount = Math.round((+x.qty || 0) * (+x.unit || 0) * 100) / 100; const t = $(`cxa-${cm[1]}`); if (t) t.textContent = eur(x.amount); }
+  save();
+  document.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(o => { if (o !== el) { if (o.type === 'checkbox') o.checked = v; else o.value = v; } });
+  if (el.hasAttribute('data-rr')) renderView(); else refreshSoon();
+});
+
+const blankBarber = n => ({ name: `Κουρέας ${n}`, mode: 'salary', cutsPerDay: 8, ticket: 0, salary: 1100, bonusPct: 0, rent: 400, barberPct: 50, turnPct: 0, turnBase: 'shop', otHours: 0, otCutsPerHour: 2, otRate: 0 });
+const ACTIONS = {
+  view: () => {
+    if (VIEW === 'target') { setView('base'); toast('Τωρινά νούμερα'); }
+    else {
+      const isNew = !cur('target');
+      setView('target');
+      if (isNew) { S.locked = !!cur('base').locked; toast('Ο Στόχος ξεκινά ως αντίγραφο των τωρινών — άλλαξε ό,τι θέλεις'); }
+    }
+    window.scrollTo({ top: 0 });
+  },
+  play: () => {
+    if (VIEW === 'play') { setView('base'); toast('Τωρινά νούμερα'); }
+    else { const isNew = !cur('play'); setView('play'); if (isNew) toast('Παίξε: αντίγραφο των τωρινών, μόνο για σένα'); }
+    window.scrollTo({ top: 0 });
+  },
+  playReset: () => { if (!confirm('Να ξαναγίνουν τα νούμερα του «Παίξε» ίδια με τα τωρινά;')) return false; S = clone(cur('base')); S.locked = false; toast('Ξανά από τα τωρινά'); },
+  playFromTarget: () => { if (!cur('target')) { toast('Δεν υπάρχει Στόχος ακόμα'); return false; } if (!confirm('Να αντιγραφεί ο Στόχος στο «Παίξε»;')) return false; S = clone(cur('target')); S.locked = false; toast('Αντιγράφηκε ο Στόχος'); },
+  playToTarget: () => {
+    if (cur('base').locked) { toast('Κλειδωμένο — ξεκλείδωσε πρώτα'); return false; }
+    if (!confirm('Ο Στόχος θα γίνει ίδιος με αυτά τα νούμερα, για όλους. Συνέχεια;')) return false;
+    ST.target = clone(S); ST.target.locked = !!cur('base').locked; save(); schedulePush(); toast('Ο Στόχος ενημερώθηκε για όλους'); return false;
+  },
+  tgtReset: () => {
+    if (VIEW !== 'target' || !confirm('Ο Στόχος θα γίνει ξανά ίδιος με τα τωρινά νούμερα. Συνέχεια;')) return false;
+    S = clone(cur('base')); toast('Ο Στόχος αντιγράφηκε από τα τωρινά');
+  },
+  lock: () => {
+    const b = cur('base'), v = !b.locked;
+    if (!v && !confirm('Ξεκλείδωμα; Οι αλλαγές θα φαίνονται σε όλους τους εταίρους.')) return false;
+    b.locked = v; const t = cur('target'); if (t) t.locked = v;
+    save(); schedulePush(); renderView(); toast(v ? 'Κλειδώθηκε για όλους' : 'Ξεκλειδώθηκε'); return false;
+  },
+  histReload: () => { loadHistory(); return false; },
+  period: d => { PERIOD = d.p; ls.set('pizza.period', PERIOD); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.p === PERIOD)); refresh(); return false; },
+  restore: d => { restoreVersion(d.id, d.at); return false; },
+  tab: d => { TAB = d.tab; ls.set(LS_TAB, TAB); renderView(); window.scrollTo({ top: 0 }); },
+  addBarber: () => { S.barbers.push(blankBarber(S.barbers.length + 1)); },
+  delBarber: d => { if (confirm(`Αφαίρεση «${S.barbers[d.i].name}»;`)) S.barbers.splice(+d.i, 1); },
+  addMenu: () => { S.menu.push({ name: 'Νέο προϊόν', price: 10, mix: 0, costPct: 30 }); },
+  delMenu: d => { S.menu.splice(+d.i, 1); },
+  addStaff: () => { S.staff.push({ name: `Υπάλληλος ${S.staff.length + 1}`, salary: 920, fte: 100 }); },
+  delStaff: d => { if (confirm(`Αφαίρεση «${S.staff[d.i].name}»;`)) S.staff.splice(+d.i, 1); },
+  addService: () => { S.services.push({ name: 'Νέα υπηρεσία', price: 10, mix: 0 }); },
+  delService: d => { S.services.splice(+d.i, 1); },
+  addCapex: d => { S.capex.push({ cat: d.cat, name: 'Νέο έξοδο', qty: 1, unit: 0, amount: 0, on: true, note: '' }); },
+  delCapex: d => { S.capex.splice(+d.i, 1); },
+  addFixed: () => { S.fixed.push({ name: 'Νέο έξοδο', amount: 0, note: '' }); },
+  delFixed: d => { S.fixed.splice(+d.i, 1); },
+  addPartner: () => { S.partners.push({ name: 'Νέος εταίρος', capPct: 0, share: 0, role: '' }); },
+  delPartner: d => { S.partners.splice(+d.i, 1); },
+  saveScn: () => {
+    const n = ($('scnName').value || '').trim() || new Date().toLocaleString('el-GR');
+    const sc = scenarios(); sc[n] = clone(S); ls.set(LS_SCN, JSON.stringify(sc)); toast(`Αποθηκεύτηκε: ${n}`);
+  },
+  loadScn: d => { const sc = scenarios(); if (sc[d.n]) { if (isCafe(sc[d.n]) !== isCafe(S)) { toast('Το σενάριο είναι για την άλλη επιχείρηση'); return false; } S = hydrate(sc[d.n]); toast(`Φορτώθηκε: ${d.n}`); } },
+  delScn: d => { const sc = scenarios(); delete sc[d.n]; ls.set(LS_SCN, JSON.stringify(sc)); },
+  export: () => {
+    const blob = new Blob([JSON.stringify({ app: 'pizza', exported: new Date().toISOString(), state: S, scenarios: scenarios() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `pizza-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return false;
+  },
+  import: () => { $('importFile').click(); return false; },
+  importCsvBtn: () => { $('importCsv').click(); return false; },
+  exportCsv: () => {
+    const blob = new Blob(['\uFEFF' + stateToCsv(S)], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `pizza-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return false;
+  },
+  print: () => { TAB = 'overview'; renderView(); setTimeout(() => window.print(), 100); return false; },
+  reset: () => { if (confirm('Επαναφορά όλων των νούμερων στις αρχικές εκτιμήσεις; Τα αποθηκευμένα σενάρια μένουν.')) S = hydrate(null); else return false; },
+  theme: () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; ls.set(LS_THEME, nx); return false;
+  },
+  logout: () => { ls.del('pizza.pw'); try { sessionStorage.removeItem('pizza.pw'); } catch (e) {} location.reload(); return false; },
+  refresh: () => { doRefresh(); return false; }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const fn = ACTIONS[el.dataset.act];
+  if (!fn) return;
+  if (S.locked && VIEW !== 'play' && /^(add|del|reset|import|loadScn|tgtReset)/.test(el.dataset.act)) { e.preventDefault(); toast('Κλειδωμένο — πάτα «Ξεκλείδωμα»'); return; }
+  e.preventDefault();
+  const r = fn(el.dataset);
+  if (r === false) return;
+  if (el.dataset.act !== 'tab') { save(); renderView(); }
+});
+$('importCsv').addEventListener('change', async e => { const f = e.target.files[0]; if (f) await importCsvFile(f); e.target.value = ''; });
+$('importFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (o.app !== 'pizza' || !o.state) throw new Error('bad');
+    S = hydrate(o.state);
+    if (o.scenarios) ls.set(LS_SCN, JSON.stringify(Object.assign(scenarios(), o.scenarios)));
+    save(); renderView(); toast('Εισήχθη');
+  } catch (err) { toast('Μη έγκυρο αρχείο'); }
+  e.target.value = '';
+});
+
+(() => { const t = ls.get(LS_THEME); if (t) document.documentElement.dataset.theme = t; })();
+renderView();
+syncInit();
+let rzT; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(refresh, 150); });
+</script>
+</body>
+</html>
